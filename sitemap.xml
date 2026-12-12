@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- Main landing page -->
   <url>
     <loc>https://cbcaiug.github.io/</loc>
-    <lastmod>2025-01-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,12 +12,10 @@
       <image:caption>AI Educational Assistant for Uganda's Competency-Based Curriculum</image:caption>
     </image:image>
   </url>
-  
-  <!-- Actual app location (alternate URL) -->
   <url>
-    <loc>https://teachwithai.vercel.app/</loc>
-    <lastmod>2025-01-11</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <loc>https://cbcaiug.github.io/projects.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
