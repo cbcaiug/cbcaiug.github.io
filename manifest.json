@@ -1,7 +1,7 @@
 {
-  "name": "The CBC AI Projects — Uganda",
-  "short_name": "CBC AI Projects",
-  "description": "Uganda's Competency-Based Curriculum AI Ecosystem. Lesson plans, timetables, student management, score sheets, and attendance tracking.",
+  "name": "The CBC AI Tool — Uganda",
+  "short_name": "CBC AI Tool",
+  "description": "AI-powered educational assistant for Uganda's Competency-Based Curriculum. Generate lesson plans, schemes of work, assessment scenarios, and teaching resources.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
