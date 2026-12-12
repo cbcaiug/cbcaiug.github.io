@@ -39,7 +39,7 @@ Uganda's lower secondary Competency-Based Curriculum demands significant shifts 
 
 | Project | Category | Deployment / Repo | Core Capabilities |
 |---|---|---|---|
-| **The CBC AI Tool** | Curriculum & Lesson Planning | [cbcaiug.web.app](https://cbcaiug.web.app/) | NCDC-aligned lesson plans, schemes of work, scenario assessment generation, UCE Bio, interactive canvas editor. |
+| **The CBC AI Tool** | Curriculum & Lesson Planning | [cbcaiug.github.io](https://cbcaiug.github.io/) | NCDC-aligned lesson plans, schemes of work, scenario assessment generation, UCE Bio, interactive canvas editor. |
 | **The CBC AI Timetable Scheduler** | School Operations | [timetable-ai](https://github.com/cbcaiug) | Gemini AI conflict-free scheduling engine, PDF/photo syllabus OCR, elective subject pools (Luganda, PE, Art), and Excel export. |
 | **Student-Data Management System (SMS)** | Academic Records | [sms](https://github.com/cbcaiug) | Serverless student records on Google Sheets + Drive, continuous assessment marksheets, batch terminal report card generation. |
 | **CAI & AoI Score Sheet Manager** | Grading & UNEB Assessment | [cbc-cai-score-sheet](https://github.com/cbcaiug/cbc-cai-score-sheet.git) | Automated computation of UNEB 20% Continuous Assessment Items (CAI) and Activities of Integration (AoI) 3-point descriptors. |
@@ -52,7 +52,7 @@ Uganda's lower secondary Competency-Based Curriculum demands significant shifts 
 
 All systems in the ecosystem are engineered to run reliably without recurring monthly hosting fees:
 - **Public Entry & Projects Directory**: Hosted free via **GitHub Pages** (`cbcaiug.github.io`). The root page provides the branded public entry point and redirects visitors to the application.
-- **Application Frontend**: Hosted at **Firebase Hosting** (`cbcaiug.web.app`). The public GitHub Pages repository contains the lightweight entry page and projects directory, not the main application source.
+- **Application Frontend**: Hosted at **Firebase Hosting** (`cbcaiug.web.app`) and reached through the public entry URL (`cbcaiug.github.io`). The GitHub Pages repository contains the lightweight entry page and projects directory, not the main application source.
 - **Data & Synchronization**: Uses **Firebase** (Cloud Firestore + Firebase Authentication) for application services and live project-directory updates.
 - **Institutional Records**: Google Apps Script, Google Sheets, and Google Drive serve as durable, zero-cost databases for school documents and marksheets.
 - **Client Footprint**: Pure HTML5, modern Vanilla CSS, and lightweight Vanilla JavaScript (~60 KB total uncompressed). Loads in under 150ms even on 2G/3G mobile networks.
