@@ -4,7 +4,8 @@
 - Branch: feature/front-door-routing-build-continuity
 - Baseline: ac2089b771fc45d1b6430922b8bc44d84efb7930
 - Last updated: 2026-12-15
-- Status: P00 documentation setup; no product source edits
+- Phase 0 verification commit: ca96f9a060bc0458a09436b9f9160cbe01110a82
+- Status: P00 COMPLETE; next phase P01 awaits user approval
 
 ## P00 — Baseline and continuity records
 - [x] P00-A001 Confirm GitHub Pages is the primary repository.
@@ -15,8 +16,8 @@
 - [x] P00-A006 Read Build Continuity skill and its three testing templates.
 - [x] P00-A007 Check root AGENTS.md and .github/copilot-instructions.md availability.
 - [x] P00-A008 Create the four core records and three testing records on this branch.
-- [ ] P00-A009 Fetch all seven records from the branch and verify full content and folder structure.
-- [ ] P00-A010 Record final documentation commit, test evidence and release Phase 0 ownership.
+- [x] P00-A009 Fetch all seven records from the branch and verify their content and folder structure.
+- [x] P00-A010 Record Phase 0 verification evidence and release Phase 0 ownership.
 
 ## P01 — Read-only technical audit and shared-source proof
 - [ ] P01-A001 Re-read Pages branch and all nested instructions; record current SHA.
@@ -93,7 +94,7 @@
 - [ ] P08-A008 Close project only after required human tests pass and evidence is recorded.
 
 ## Test task checklist
-- [ ] P00-T001–T003 Phase 0 branch, baseline and documentation verification.
+- [x] P00-T001–T003 Phase 0 branch, baseline and documentation verification.
 - [ ] P01-T001–T004 source, shared-data and permission audit.
 - [ ] P02-T001–T006 front-door rendering, catalogue, links, routes and accessibility.
 - [ ] P03-T001–T005 Admin setting, validation, preservation, access and resilience.
@@ -105,10 +106,12 @@
 
 ## Session Log
 
-### 2026-12-15 — Phase 0 setup
-- Verified Pages main at ac2089b771fc45d1b6430922b8bc44d84efb7930.
-- Created feature/front-door-routing-build-continuity from that exact SHA; initial comparison was identical (0 ahead, 0 behind).
-- Read the current Build Continuity skill and its three test templates.
-- Inspected the Pages redirect root, 404, manifest, projects portal, Admin, JS defaults/app logic and redirect rules.
-- Created the complete phased plan and structure record. No product source code, Firestore production data/rules, APK or deployment was changed.
-- Next: complete all seven documentation records, read them back from this branch, record P00-T003, and release Phase 0 ownership.
+### 2026-12-15 — P00 completed
+- Verified Pages main SHA ac2089b771fc45d1b6430922b8bc44d84efb7930.
+- Created feature/front-door-routing-build-continuity from that SHA; initial comparison to main was identical.
+- Read current Build Continuity skill and required testing templates.
+- Inspected current Pages root, 404, manifest, projects portal, Admin, JS config/app logic and redirect rules.
+- Created all seven continuity records and fetched them back from the feature branch. All seven paths and key sections were present.
+- Final read-back comparison: feature branch ahead of main, behind 0; exactly seven added files under docs/ and no product source changes.
+- No production code, Firestore settings/rules, deployment or APK was changed.
+- Phase 0 ownership released. Next proposed work is P01 read-only audit, only after fresh-state review and user approval.
