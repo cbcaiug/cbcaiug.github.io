@@ -18,7 +18,7 @@ Use test Firestore documents and non-production destinations for writes. Do not 
 
 | Phase | Required tests | Human tests | Acceptance rule | Status |
 |---|---|---|---|---|
-| P00 Baseline | P00-T001–T003 | No | Correct branch and seven continuity files verified | IN_PROGRESS |
+| P00 Baseline | P00-T001–T003 | No | Correct branch and seven continuity files verified | COMPLETE |
 | P01 Audit | P01-T001–T004 | No | Source map and shared-source decision documented | NOT_STARTED |
 | P02 Front door | P02-T001–T006 | Yes | Root, catalogue, links and same-tab routing pass | NOT_STARTED |
 | P03 Admin config | P03-T001–T005 | Yes | Safe Admin setting; changing target needs no code/deploy | NOT_STARTED |
