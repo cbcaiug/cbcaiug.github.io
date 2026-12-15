@@ -20,6 +20,52 @@ This is an append-only history of actual test runs. Do not erase failures or rew
 
 ## Append-only execution entries
 
+### RUN-20261215-0927-PAGES — Firestore catalogue and theme correction
+- Date/time and timezone: 2026-12-15 09:27 EAT (UTC+03:00).
+- Phase/task and test ID: P02/P03/P04/P07/P08 candidate preparation; P01-T002–T003, P02-T001–T006, P04-T006.
+- Executor: Copilot AI using Node.js and live public Firestore REST reads.
+- Evidence source: AGENT_OBSERVED.
+- Project revision: Pages feature branch after live-catalogue/front-door correction.
+- Environment: KDE neon; local static HTTP server; public Firestore REST endpoints.
+- Method:
+  - Read live settings/assistants_config and settings/app_links from Firestore REST.
+  - Run npm test.
+  - Serve repository locally and HTTP-check index, catalogue script and front-door stylesheet.
+- Expected:
+  - Live nested Firestore metadata is parsed.
+  - Hidden, disabled, maintenance and Rwanda entries follow public filtering.
+  - No static assistant JSON controls the homepage.
+  - Sign-in/create-account cards are delegated reliably.
+  - Pages Admin and Projects links remain visible.
+  - Amber light/dark/system theme implementation is present.
+- Actual:
+  - 9/9 Node tests passed.
+  - Live public assistant catalogue was reachable.
+  - Live app-links document was reachable.
+  - Local root and front-door assets returned HTTP 200.
+- Status: PASS for agent-observable static/catalogue/routing checks.
+- Evidence: npm test output and local HTTP smoke check.
+- Warnings:
+  - Real browser click behavior, live auth/session behavior and PWA device behavior remain human P08 tests.
+  - Live deployed GitHub Pages was not modified or deployed.
+- Failure reference: None.
+- Next action: Keep P08 human tests pending until the user performs them.
+
+### RUN-20261215-1249-PAGES — Follow-up UI refinements
+- Date/time and timezone: 2026-12-15 12:49 EAT (UTC+03:00).
+- Phase/task and test ID: P02/P05/P07/P08 UI refinement.
+- Executor: Copilot AI using Node.js and local HTTP server.
+- Evidence source: AGENT_OBSERVED.
+- Project revision: feature/front-door-routing-build-continuity at local follow-up workhead.
+- Method: `npm test`; `git diff --check`; local Python HTTP server; assets and pages checked for HTTP 200.
+- Expected: one All pill, category filtering, shared header, logo loader, resource icons and PWA invite logic are present without routing regressions.
+- Actual: 12/12 Node tests passed. Local HTTP smoke checks returned 200 for index, projects, stylesheet, shared header, catalogue, install and logo assets.
+- Status: PASS for agent-observable static/UI wiring.
+- Evidence: Node test TAP output and local HTTP asset checks.
+- Warnings: Browser-only visual, native install, standalone detection and real-device PWA behavior remain for P08.
+- Failure reference: None.
+- Next action: keep P08 human tests WAITING_FOR_USER.
+
 ### RUN-20261215-1038-AGENT — P00-T001: Clean Pages branch baseline
 - Date/time and timezone: 2026-12-15 10:38 EAT (UTC+03:00).
 - Phase/task and test ID: P00 / P00-A002–A004; P00-T001.
@@ -136,3 +182,48 @@ This is an append-only history of actual test runs. Do not erase failures or rew
 - Warnings: Existing payment/GAS source drift is a separate blocker; do not modify or deploy GAS without approval.
 - Failure reference: tests/paymentUxRegression.test.ts.
 - Next action: preserve and report GAS drift; continue front-door P07/P08 preparation.
+
+### RUN-20261215-1301-PAGES — Firefox PWA and public-clone hardening
+- Date/time and timezone: 2026-12-15 13:01 EAT (UTC+03:00).
+- Phase/task and test ID: P02/P05/P07 follow-up; P05-T001/P05-T003/P07-T001/P07-T002.
+- Executor: Copilot AI using Node.js.
+- Evidence source: AGENT_OBSERVED.
+- Project revision: feature/front-door-routing-build-continuity plus Firefox/PWA/public-resource changes.
+- Method: `npm test`; static source scans for GAS/Cloudflare/public contact literals; `git diff --check`.
+- Expected: Firefox instructions remain in the modal with Back/Close, public resources are sourced from settings/app_links, and public source contains no GAS/Cloudflare endpoint literals or bundled contact/URL fallbacks.
+- Actual: 14/14 Pages tests passed. Static scan found no GAS/Cloudflare endpoint literals or bundled public support contacts in the implementation source. The Firebase public API key remains public client configuration; the public clone contains no private key, token or service credential.
+- Status: PASS for implementation and source-safety checks.
+- Evidence: Node test TAP output and repository source scan.
+- Warnings: Firefox desktop/Android and real browser PWA behavior still require human retest.
+- Failure reference: P05-T-FIREFOX-001 was reported by the human before the fix and is now WAITING_FOR_USER for retest.
+- Next action: commit and push the Pages feature branch, then leave P08 human retest pending.
+
+### RUN-20261215-1308-HUMAN-P8-PARTIAL — Reported working areas
+- Date/time and timezone: 2026-12-15 13:08 EAT (UTC+03:00).
+- Phase/task and test ID: P02/P03/P04/P07 human areas.
+- Executor: Human project owner report.
+- Evidence source: USER_REPORTED.
+- Project revision: human-tested GitHub Pages candidate.
+- Method: Human browser testing of routing, theme, assistant catalogue, Projects and Admin.
+- Expected: the reported areas remain usable and preserve the existing behavior.
+- Actual: human reported routing, device theme, assistant catalogue, Projects page and Admin functionality working correctly.
+- Status: PASS for P02-T005 and P03-T003; partial PASS for P04 routing/assistant behavior; P07-T004 still pending full final workflow evidence.
+- Evidence: user report in current conversation.
+- Warnings: This is not an agent-observed browser result for unsupported browser/device cases.
+- Failure reference: P05-T-FIREFOX-001 remains a known defect pending retest.
+- Next action: retest Firefox fix and record the exact PASS/FAIL response.
+
+### RUN-20261215-1309-PAGES — Firefox retarget and public clone safety
+- Date/time and timezone: 2026-12-15 13:09 EAT (UTC+03:00).
+- Phase/task and test ID: P05/P07; P05-T-FIREFOX-001/P07-T001/P07-T002.
+- Executor: Copilot AI using Node.js and static source inspection.
+- Evidence source: AGENT_OBSERVED.
+- Project revision: feature/front-door-routing-build-continuity at final Firefox/public-clone work state.
+- Method: `npm test`; `git diff --check`; scan tracked implementation HTML/JS/JSON/CSS for GAS/Worker endpoint literals, bundled contacts and public secret patterns.
+- Expected: Firefox instructions stay in the modal with Back/Close, public support data comes from settings/app_links, and operational routes remain runtime-configured rather than source-bundled.
+- Actual: 14/14 Pages tests passed. No GAS/Worker endpoint literals or bundled public support contacts were found in implementation HTML/JS/JSON/CSS scans. Registration and payment routes now retrieve their runtime route from public Firestore routing data.
+- Status: PASS for implementation and source-safety checks.
+- Evidence: Node test TAP output and repository source scan.
+- Warnings: Human Firefox desktop/Android retest remains WAITING_FOR_USER.
+- Failure reference: P05-T-FIREFOX-001 is fixed locally but not yet human-retested.
+- Next action: commit and push the Pages feature branch, then await Firefox retest evidence.

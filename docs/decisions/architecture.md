@@ -14,14 +14,16 @@ The companion React application remains the authenticated runtime. It is changed
 
 ## Shared catalogue decision
 
-The public catalogue will use a new static JSON asset as its maintained source in the Pages repository:
+The public catalogue is retrieved live from Firestore `settings/assistants_config`.
 
-- `data/assistant-catalogue.json` — public catalogue names, descriptions, categories and stable assistant IDs.
-- Pages builds and renders the JSON locally.
-- The app repository consumes the same JSON at runtime over HTTPS from the public Pages origin, for public catalogue presentation only.
-- The app's existing `ASSISTANT_MAPPINGS`, GAS assistant fetch and Firestore assistant configuration remain execution/prompt/permission registries. They are not presentation duplicates.
+- Pages parses the Firestore REST nested `mapValue` and `arrayValue` representation.
+- Page cards use the configured key as the underlying assistant name and use displayName, description, icon, categories, status and displayOrder as public presentation fields.
+- GAS `?action=getAssistants` is only an available-name fallback.
+- No old static assistant JSON or hand-maintained public catalogue is authoritative.
+- A bounded last-known-good cache is used for temporary offline continuity and is identified as cached in the UI.
+- The app's existing `ASSISTANT_MAPPINGS`, GAS assistant fetch and Firestore assistant configuration remain execution/prompt/permission registries.
 
-This strategy has no shared-secret dependency and can be exercised locally. Layout code is not shared: Pages owns its vanilla HTML/CSS/JS presentation, and React owns the app's presentation. A catalogue change propagates to both catalogue presentations through the Pages asset, while visual layout changes do not automatically propagate.
+This strategy has no shared-secret dependency and keeps the main app Admin as the assistant catalogue authority. Layout code is not shared: Pages owns its vanilla HTML/CSS/JS presentation, and React owns the app presentation. Assistant configuration changes propagate to Pages through Firestore; visual layout changes do not automatically propagate.
 
 ### Alternative considered: shared React components
 

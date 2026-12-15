@@ -1,0 +1,208 @@
+(function () {
+  'use strict';
+
+  const DISMISS_KEY = 'cbc_pwa_invitation_dismissed_at';
+  const INSTALLED_KEY = 'cbc_pwa_installed';
+  const DISMISS_INTERVAL_MS = 14 * 24 * 60 * 60 * 1000;
+  const button = document.getElementById('installShortcut');
+  let promptEvent = null;
+  let modal = null;
+
+  function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.matchMedia('(display-mode: minimal-ui)').matches ||
+      (typeof navigator.standalone === 'boolean' && navigator.standalone);
+  }
+
+  function recentlyDismissed() {
+    try {
+      const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      return dismissedAt > 0 && Date.now() - dismissedAt < DISMISS_INTERVAL_MS;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function markerSaysInstalled() {
+    try { return localStorage.getItem(INSTALLED_KEY) === 'true'; } catch (_) { return false; }
+  }
+
+  function markDismissed() {
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (_) {}
+  }
+
+  function markInstalled() {
+    try { localStorage.setItem(INSTALLED_KEY, 'true'); } catch (_) {}
+  }
+
+  function browserKind() {
+    const ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return 'ios';
+    if (/iPad/.test(navigator.platform || '') && navigator.maxTouchPoints > 1) return 'ios';
+    if (/Firefox|FxiOS/i.test(ua)) {
+      if (/Android/i.test(ua)) return 'firefox-android';
+      return 'firefox-desktop';
+    }
+    if (/Chrome|Chromium|EdgA|Edg/i.test(ua)) return 'chromium';
+    return 'other';
+  }
+
+  function instructions() {
+    switch (browserKind()) {
+      case 'ios':
+        return 'Tap the browser Share button, then choose <strong>Add to Home Screen</strong>. If you use another browser, use its menu and look for Add to Home Screen or Install.';
+      case 'firefox-desktop':
+        return 'Firefox desktop does not provide a universal native install action for this public page. Use Firefox Menu &gt; <strong>Pin Tab</strong>, or bookmark the page. If a site-install icon appears in the address bar, Firefox is offering a browser-specific option.';
+      case 'firefox-android':
+        return 'Open the Firefox <strong>three-dot menu</strong>, then choose <strong>Add to Home screen</strong>. Confirm the shortcut name and tap <strong>Add</strong>.';
+      case 'chromium':
+        return 'Use <strong>Install</strong> if it is enabled. Chrome will show the native Add to Home Screen prompt.';
+      default:
+        return 'Use your browser menu and look for <strong>Install</strong>, <strong>Add to Home Screen</strong>, or <strong>Create Shortcut</strong>.';
+    }
+  }
+
+  function createModal() {
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.className = 'fd-install-modal';
+    modal.setAttribute('role', 'presentation');
+    modal.innerHTML = `
+      <div class="fd-install-dialog" role="dialog" aria-modal="true" aria-labelledby="fd-install-title" aria-describedby="fd-install-description">
+        <div class="fd-install-brand">
+          <img src="/android-chrome-192x192.png" alt="">
+          <div>
+            <h2 id="fd-install-title">Add CBC AI Tool to your Home Screen</h2>
+            <p id="fd-install-description">Get quick, focused access without repeatedly opening a browser and typing the address.</p>
+          </div>
+        </div>
+        <div class="fd-install-instructions">${instructions()}</div>
+        <div class="fd-install-actions">
+          <button type="button" class="fd-btn fd-btn-secondary" data-fd-install-dismiss>Not now</button>
+          <button type="button" class="fd-btn fd-btn-primary" data-fd-install-action>${promptEvent ? 'Install' : 'Show Me How'}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    modal.querySelector('[data-fd-install-dismiss]').addEventListener('click', dismiss);
+    modal.querySelector('[data-fd-install-action]').addEventListener('click', async () => {
+      if (promptEvent) {
+        try {
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice.outcome === 'accepted') markInstalled();
+          else markDismissed();
+        } catch (_) {
+          markDismissed();
+        }
+        dismiss(false);
+        return;
+      }
+      showInstructionsInModal();
+    });
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) dismiss();
+    });
+    return modal;
+  }
+
+  function showInstructionsInModal() {
+    if (!modal) return;
+    const instructionsNode = modal.querySelector('.fd-install-instructions');
+    const actions = modal.querySelector('.fd-install-actions');
+    if (instructionsNode) {
+      instructionsNode.innerHTML = instructions();
+      instructionsNode.setAttribute('aria-live', 'polite');
+    }
+    if (actions) {
+      actions.innerHTML = `
+        <button type="button" class="fd-btn fd-btn-secondary" data-fd-install-back>Back</button>
+        <button type="button" class="fd-btn fd-btn-primary" data-fd-install-close>Close</button>`;
+      actions.querySelector('[data-fd-install-back]').addEventListener('click', restoreModal);
+      actions.querySelector('[data-fd-install-close]').addEventListener('click', () => dismiss());
+      actions.querySelector('[data-fd-install-close]').focus();
+    }
+  }
+
+  function restoreModal() {
+    if (!modal) return;
+    const instructionsNode = modal.querySelector('.fd-install-instructions');
+    const actions = modal.querySelector('.fd-install-actions');
+    if (instructionsNode) instructionsNode.innerHTML = instructions();
+    if (actions) {
+      actions.innerHTML = `
+        <button type="button" class="fd-btn fd-btn-secondary" data-fd-install-dismiss>Not now</button>
+        <button type="button" class="fd-btn fd-btn-primary" data-fd-install-action>${promptEvent ? 'Install' : 'Show Me How'}</button>`;
+      actions.querySelector('[data-fd-install-dismiss]').addEventListener('click', () => dismiss());
+      actions.querySelector('[data-fd-install-action]').addEventListener('click', async () => {
+        if (promptEvent) {
+          try {
+            await promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            if (choice.outcome === 'accepted') markInstalled();
+            else markDismissed();
+          } catch (_) {
+            markDismissed();
+          }
+          dismiss(false);
+        } else {
+          showInstructionsInModal();
+        }
+      });
+      actions.querySelector('[data-fd-install-action]').focus();
+    }
+  }
+
+  function openModal() {
+    if (isStandalone() || markerSaysInstalled() || recentlyDismissed()) return;
+    const kind = browserKind();
+    if (kind === 'chromium' && !promptEvent) return;
+    const dialog = createModal();
+    dialog.classList.add('is-visible');
+    const close = dialog.querySelector('[data-fd-install-dismiss]');
+    if (close) close.focus();
+  }
+
+  function dismiss(mark = true) {
+    if (!modal) return;
+    if (mark) markDismissed();
+    modal.classList.remove('is-visible');
+  }
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    promptEvent = event;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    markInstalled();
+    if (modal) dismiss(false);
+  });
+
+  if (button) {
+    button.addEventListener('click', async () => {
+      if (promptEvent) {
+        try {
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice.outcome === 'accepted') markInstalled();
+        } catch (_) {}
+      } else {
+        openModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && modal.classList.contains('is-visible')) dismiss();
+  });
+
+  window.setTimeout(openModal, 2800);
+
+  if (navigator.getInstalledRelatedApps) {
+    navigator.getInstalledRelatedApps().then((apps) => {
+      if (Array.isArray(apps) && apps.length) markInstalled();
+    }).catch(() => {});
+  }
+})();

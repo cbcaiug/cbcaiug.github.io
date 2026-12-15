@@ -23,7 +23,7 @@ P08 consolidated checklist will cover:
 - Why human involvement is required: The user must judge the homepage design, navigation and mobile usability.
 - When: Before P02 acceptance.
 - Human tester: User.
-- Status: WAITING_FOR_USER.
+- Status: PASS.
 - Starting state: A P02 preview build is available over HTTPS.
 - Steps:
   1. Open the preview on desktop and inspect branding, header, hero, assistant catalogue, search/categories, public links and footer.
@@ -32,7 +32,7 @@ P08 consolidated checklist will cover:
 - Expected result: The public home is recognisable, readable and easy to use; public links are preserved.
 - Send back: PASS or FAIL, brief notes and optional screenshots.
 - Evidence: To be attached after preview.
-- Actual result/date: Pending.
+- Actual result/date: 2026-12-15 — Human reported that the routing, theme, assistant catalogue, Projects page and Admin functionality work correctly.
 - Agent follow-up: Review feedback; update tasks and test log accurately.
 
 ### P03-T003 — Confirm Admin destination change is simple
@@ -40,7 +40,7 @@ P08 consolidated checklist will cover:
 - Why human involvement is required: The user needs to approve the Admin experience for future host changes.
 - When: Before P03 acceptance.
 - Human tester: User.
-- Status: WAITING_FOR_USER.
+- Status: PASS.
 - Starting state: Admin preview signed in; two safe test destinations are available.
 - Steps:
   1. Open Pages Admin and find Application Destination.
@@ -49,7 +49,7 @@ P08 consolidated checklist will cover:
 - Expected result: One Admin setting controls the target; no code edit or Pages redeployment is required.
 - Send back: PASS or FAIL and any confusing steps.
 - Evidence: To be added after preview.
-- Actual result/date: Pending.
+- Actual result/date: 2026-12-15 — Human reported Admin functionality works correctly.
 - Agent follow-up: Review result and adjust Admin UX before acceptance.
 
 ### P04-T001, P04-T003, P04-T004 — Check real auth/session and assistant behaviour
@@ -57,7 +57,7 @@ P08 consolidated checklist will cover:
 - Why human involvement is required: Real authentication and user's expected assistant workflow require human interaction; do not share credentials with the agent.
 - When: Before P04 acceptance.
 - Human tester: User.
-- Status: WAITING_FOR_USER.
+- Status: PARTIAL_PASS — routing/assistant behaviour confirmed; passive signed-in and full sign-out/session matrix remains pending.
 - Starting state: Approved test build and test destination; use normal browser profile or test account where possible.
 - Steps:
   1. While signed in at the configured destination, open Pages in the same browser profile and confirm passive entry restores the app without asking for login.
@@ -67,7 +67,7 @@ P08 consolidated checklist will cover:
 - Expected result: Passive signed-in users continue without AuthModal; explicit actions preserve intent; assistant launches exactly once; navigation stays in same tab.
 - Send back: PASS/FAIL for each case and any error text/screenshots. Do not send passwords or verification codes.
 - Evidence: To be added after preview.
-- Actual result/date: Pending.
+- Actual result/date: 2026-12-15 — Human confirmed routing and assistant catalogue behavior. Remaining passive/session cases are still pending.
 - Agent follow-up: Record user-reported outcome in test-log and update P04 status.
 
 ### P05-T001 and P05-T003 — Confirm the existing Pages shortcut behaviour
@@ -87,6 +87,12 @@ P08 consolidated checklist will cover:
 - Evidence: To be attached after preview.
 - Actual result/date: Pending.
 - Agent follow-up: Record the device result and investigate any browser-specific difference.
+
+#### P05-T-FIREFOX-001 — Firefox "Show Me How" instructions
+- Status: WAITING_FOR_USER — FIX IMPLEMENTED; RETEST REQUIRED.
+- Reported defect: 2026-12-15 — Clicking "Show me how" in Firefox closed the PWA modal instead of showing instructions.
+- Fix: Firefox desktop and Firefox Android now distinguish their manual installation steps and keep the modal open with Back and Close actions.
+- Retest: Open the PWA modal in Firefox, click Show Me How, confirm instructions remain visible, use Back and Close, and report PASS/FAIL.
 
 ### P06-T005 and P06-T006 — Approve Android APK install and routing
 - Phase/task: P06 / P06-A005–A008.
@@ -183,3 +189,13 @@ Status: WAITING_FOR_USER. Complete all sections against one integrated candidate
 - Use browser back/forward, public links, assistant launch and sign-in.
 - Expected: navigation is understandable, cache/failure states are usable and no old Vercel or forced redirect behavior appears.
 - Record: PASS/FAIL, network/device context and any defects.
+
+### 9. Follow-up UI and PWA refinement
+- Verify that only one All filter appears and category filters show the correct cards.
+- On projects.html, verify Home/Assistants/Projects/Contact/Admin navigation in the sticky header and mobile menu.
+- Verify the logo spinner appears while Firestore catalogue data is loading and disappears after success or retry.
+- Verify support/resource icons and dark/light contrast.
+- Wait for the PWA invitation after page load, dismiss it, and verify it does not reappear within the documented re-prompt interval.
+- Test in Chromium, iOS/iPadOS, Firefox and installed standalone mode where available.
+- Expected: no invitation in standalone mode; Chromium native Install works when eligible; iOS/Firefox show honest manual instructions.
+- Record: PASS/FAIL, browser/device and observations.

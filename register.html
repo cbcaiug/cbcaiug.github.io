@@ -19,15 +19,35 @@
 </style>
 </head>
 <body>
-  <!--
-    EDIT ME if you ever redeploy and get a new /exec URL:
-    Deploy > Manage deployments > pencil icon > New version keeps this
-    same URL, so normally you'll never need to touch this file again.
-  -->
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbxMDlZrCIMTw3H8U5xyB6YFs_VVdG8N8t4RSum7dRutmEPxz2RzzM_FkUTFODEzNQt0KA/exec"
-    title="AI in Education Training — Registration"
-    allow="clipboard-write"
-  ></iframe>
+  <iframe id="registrationFrame" title="AI in Education Training — Registration" allow="clipboard-write"></iframe>
+  <script>
+    (async function () {
+      const frame = document.getElementById('registrationFrame');
+      const source = 'https://firestore.googleapis.com/v1/projects/cbcaiug-auth/databases/(default)/documents/settings/gas_routing';
+      function scalar(value) {
+        if (!value || typeof value !== 'object') return null;
+        if ('stringValue' in value) return value.stringValue;
+        if ('booleanValue' in value) return value.booleanValue;
+        if ('integerValue' in value) return Number(value.integerValue);
+        if ('arrayValue' in value) return (value.arrayValue.values || []).map(scalar);
+        if ('mapValue' in value) return Object.fromEntries(Object.entries(value.mapValue.fields || {}).map(([key, field]) => [key, scalar(field)]));
+        return null;
+      }
+      try {
+        const response = await fetch(source, { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('Registration routing unavailable');
+        const doc = await response.json();
+        const config = Object.fromEntries(Object.entries(doc.fields || {}).map(([key, field]) => [key, scalar(field)]));
+        const override = config.pageOverrides && config.pageOverrides.register;
+        const endpoints = (config.endpoints || []).filter((endpoint) => endpoint && endpoint.enabled !== false && typeof endpoint.url === 'string')
+          .sort((a, b) => (a.priority || 99) - (b.priority || 99));
+        const url = override || (endpoints[0] && endpoints[0].url);
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(url || '')) throw new Error('Registration route is not configured');
+        frame.src = url;
+      } catch (_) {
+        document.body.innerHTML = '<main style="padding:32px;font-family:sans-serif;text-align:center"><h1>Registration unavailable</h1><p>The training registration route could not be loaded. Please use the public support links and try again later.</p><a href="/">Return to CBC AI Tool</a></main>';
+      }
+    })();
+  </script>
 </body>
 </html>

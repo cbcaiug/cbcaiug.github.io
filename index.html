@@ -14,141 +14,111 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#0a0e14">
+  <meta name="theme-color" content="#fafaf8">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cbcaiug.github.io/">
   <meta property="og:site_name" content="The CBC AI Tool">
   <meta property="og:title" content="The CBC AI Tool - AI Educational Assistant for Uganda">
   <meta property="og:description" content="NCDC-aligned AI tools for Ugandan educators.">
   <meta property="og:image" content="https://cbcaiug.github.io/android-chrome-512x512.png">
-  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      var choice = 'system';
+      try { choice = localStorage.getItem('cbc_theme_preference') || 'system'; } catch (_) {}
+      var dark = choice === 'dark' || (choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.themeChoice = choice;
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/front-door.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"WebApplication",
-    "name":"The CBC AI Tool",
-    "url":"https://cbcaiug.github.io/",
-    "applicationCategory":"EducationalApplication",
-    "operatingSystem":"Web Browser, Android"
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"The CBC AI Tool","url":"https://cbcaiug.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser, Android"}
   </script>
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
-  <div class="page-wrapper">
-    <aside id="announcementBar" class="announcement-bar" role="complementary" aria-label="Announcement"></aside>
-    <header class="site-header">
-      <div class="container">
-        <div class="header-inner">
-          <a href="/" class="brand-group" aria-label="CBC AI Tool home">
-            <img src="/android-chrome-192x192.png" alt="" class="brand-logo" width="36" height="36">
-            <span class="brand-name">CBC AI Tool</span>
-          </a>
-          <nav class="nav-actions" aria-label="Primary">
-            <a href="#assistants" class="nav-link">Assistants</a>
-            <a href="#connect" class="nav-link">Contact</a>
-            <button type="button" id="installShortcut" class="btn btn-secondary">Add Shortcut</button>
-            <button type="button" class="btn btn-primary" data-cbc-passive-check>Sign In</button>
-          </nav>
+  <header class="fd-header">
+    <div class="fd-container fd-header-inner">
+      <a href="/" class="fd-brand" aria-label="CBC AI Tool home">
+        <img src="/android-chrome-192x192.png" alt="" width="36" height="36">
+        <span>The CBC AI Tool</span>
+      </a>
+      <nav class="fd-nav" aria-label="Primary">
+        <a href="#assistants"><span class="fd-nav-text">Assistants</span></a>
+        <a href="/projects.html"><span class="fd-nav-text">Projects</span></a>
+        <a href="/admin.html"><span class="fd-nav-text">Admin</span></a>
+        <button type="button" id="themeToggle" class="fd-icon-btn" aria-label="Change theme" title="Theme: System">
+          <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="installShortcut" class="fd-icon-btn" aria-label="Add Pages shortcut" title="Add Shortcut">
+          <i class="fas fa-laptop-house" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="fd-btn fd-btn-primary" data-cbc-signin>Sign In</button>
+        <button type="button" class="fd-btn fd-btn-secondary" data-cbc-signup>Create Account</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="fd-hero">
+      <div class="fd-container">
+        <h1>AI Tools Built for <span>Uganda's CBC Teachers</span></h1>
+        <p>Generate lesson plans, schemes of work, assessment items and educational resources aligned to Uganda's Competency-Based Curriculum.</p>
+        <div class="fd-hero-actions">
+          <a class="fd-btn fd-btn-primary" href="#assistants">Explore Assistants</a>
+          <button type="button" class="fd-btn fd-btn-secondary" data-cbc-signin>Sign In</button>
+          <button type="button" class="fd-btn fd-btn-secondary" data-cbc-signup>Create Account</button>
+        </div>
+        <div id="destinationAlert" class="fd-alert" role="alert">The application destination is unavailable. Public resources remain accessible.</div>
+      </div>
+    </section>
+
+    <section id="assistants" class="fd-catalogue">
+      <div class="fd-container">
+        <div class="fd-section-heading">
+          <div>
+            <h2>CBC AI Assistants</h2>
+            <p id="assistantCount">Loading current assistants...</p>
+          </div>
+          <div id="assistantFilters" class="fd-filters" aria-label="Filter assistants"></div>
+        </div>
+        <div id="assistantGrid" class="fd-grid" aria-live="polite">
+          <div class="fd-empty">Loading current assistants...</div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="hero-section">
-        <div class="container">
-          <h1 class="hero-title">AI Tools Built for<br><span class="highlight-text">Uganda's CBC Teachers</span></h1>
-          <p class="hero-description">Create lesson plans, schemes of work, assessment items and educational resources aligned to Uganda's Competency-Based Curriculum.</p>
-          <div class="hero-cta-group">
-            <a href="#assistants" class="btn btn-primary">Explore Assistants</a>
-            <button type="button" class="btn btn-secondary" data-cbc-signup>Create Account</button>
-          </div>
-          <div id="destinationUnavailable" class="announcement-bar" hidden role="alert">
-            The application destination is unavailable. Public resources remain accessible.
+    <section id="connect" class="fd-resources">
+      <div class="fd-container">
+        <div class="fd-section-heading">
+          <div>
+            <h2>Support and Resources</h2>
+            <p>Public resources remain available without signing in.</p>
           </div>
         </div>
-      </section>
-
-      <section id="assistants" class="container" style="padding-top:24px;">
-        <div class="filter-bar">
-          <h2 class="section-title">CBC AI Assistants</h2>
-          <div id="assistantFilters" class="filter-controls"></div>
-        </div>
-        <div id="assistantGrid" class="projects-grid" aria-live="polite">
-          <article class="project-card"><div class="card-body"><h3 class="project-title">Loading assistants...</h3></div></article>
-        </div>
-      </section>
-
-      <section id="connect" class="connect-section">
-        <div class="container">
-          <h2 class="section-title">Support and Resources</h2>
-          <p class="section-desc">Public resources remain available without signing in.</p>
-          <div class="connect-grid">
-            <a class="connect-card" href="https://whatsapp.com/channel/0029Vb6cj6J5vKAGEYH1Fk1d" target="_blank" rel="noopener noreferrer"><strong>WhatsApp Updates</strong><span>News and feature updates</span></a>
-            <a class="connect-card" href="https://wa.me/256750470234" target="_blank" rel="noopener noreferrer"><strong>Direct Support</strong><span>Chat on WhatsApp</span></a>
-            <a class="connect-card" href="https://youtube.com/@derrickmusamali" target="_blank" rel="noopener noreferrer"><strong>Tutorials</strong><span>Video guides</span></a>
-            <a class="connect-card" href="/projects.html"><strong>Projects</strong><span>Explore the CBC AI ecosystem</span></a>
-            <a class="connect-card" href="/register.html"><strong>Training Registration</strong><span>Register for workshops</span></a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <p>&copy; <span id="footerYear"></span> The CBC AI Tool</p>
+        <div id="resourceGrid" class="fd-resource-grid" aria-live="polite"></div>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer class="fd-footer">
+    <div class="fd-container fd-footer-inner">
+      <span>&copy; <span id="footerYear"></span> The CBC AI Tool</span>
+      <nav class="fd-footer-links" aria-label="Footer">
+        <a href="/projects.html">Projects</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+    </div>
+  </footer>
+
   <script src="/js/config-defaults.js"></script>
   <script src="/js/front-door.js"></script>
-  <script>
-    document.getElementById('footerYear').textContent = new Date().getFullYear();
-    let pagesInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (event) => {
-      event.preventDefault();
-      pagesInstallPrompt = event;
-    });
-    document.getElementById('installShortcut').addEventListener('click', async () => {
-      if (pagesInstallPrompt) {
-        await pagesInstallPrompt.prompt();
-        pagesInstallPrompt = null;
-      } else {
-        alert("To add the CBC AI Tool shortcut, use your browser menu and choose Add to Home Screen or Install.");
-      }
-    });
-    fetch('/data/assistant-catalogue.json')
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Catalogue unavailable')))
-      .then((catalogue) => {
-        const grid = document.getElementById('assistantGrid');
-        const filters = document.getElementById('assistantFilters');
-        const categories = ['All', ...new Set(catalogue.assistants.map((item) => item.category))];
-        filters.innerHTML = categories.map((category) => '<button type="button" class="filter-chip" data-category="' + category + '">' + category + '</button>').join('');
-        function render(category) {
-          const visible = catalogue.assistants.filter((item) => category === 'All' || item.category === category);
-          grid.innerHTML = visible.map((item) => '<article class="project-card"><div class="card-body"><h3 class="project-title">' + item.name + '</h3><p class="project-desc">' + item.description + '</p><span class="project-category">' + item.category + '</span></div><div class="card-footer"><button type="button" class="card-link-btn" data-cbc-assistant="' + item.id + '">Launch Assistant</button></div></article>').join('');
-        }
-        filters.addEventListener('click', (event) => {
-          const category = event.target.getAttribute('data-category');
-          if (category) render(category);
-        });
-        render('All');
-        if (window.CBCFrontDoor) {
-          document.querySelectorAll('[data-cbc-assistant]').forEach((button) => {
-            button.addEventListener('click', async (event) => {
-              event.preventDefault();
-              const target = window.CBCFrontDoor.getDestination() || await window.CBCFrontDoor.loadDestination();
-              const id = button.getAttribute('data-cbc-assistant');
-              const assistant = catalogue.assistants.find((item) => item.id === id);
-              if (!assistant) return;
-              window.CBCFrontDoor.navigateToDestination(target, { entry: 'explicit', intent: 'assistant', assistantId: assistant.name });
-            });
-          });
-        }
-      })
-      .catch(() => {
-        document.getElementById('assistantGrid').innerHTML = '<article class="project-card"><div class="card-body"><h3 class="project-title">Assistant catalogue unavailable</h3><p class="project-desc">Public information and support links remain available.</p></div></article>';
-      });
-  </script>
+  <script src="/js/assistant-catalogue.js"></script>
+  <script src="/js/public-resources.js"></script>
+  <script src="/js/public-header.js"></script>
+  <script src="/js/front-door-theme.js"></script>
+  <script src="/js/front-door-install.js"></script>
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
 </body>
 </html>

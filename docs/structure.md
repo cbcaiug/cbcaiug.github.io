@@ -98,7 +98,7 @@ The selected solution must be maintainable and must not require an unapproved lo
 ## Implementation state at 2026-12-15
 
 - Pages index and 404 now use Pages-local public content and do not perform a passive application redirect.
-- Pages owns data/assistant-catalogue.json as the public catalogue source.
+- Pages reads settings/assistants_config live from Firestore and uses GAS getAssistants only as an unavailable-catalogue fallback.
 - Pages Admin writes appLaunch.destination inside settings/app_links while preserving merge-based existing fields.
 - The app consumes a versioned cbc_entry/cbc_intent/cbc_assistant/cbc_action/cbc_state URL contract and has an origin-local auth-observer state check.
 - The app-host manifest link and install/modal affordance were removed locally.

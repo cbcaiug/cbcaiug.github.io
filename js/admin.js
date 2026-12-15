@@ -18,6 +18,65 @@
   let auth = null;
   let db = null;
 
+  async function isAuthorizedAdmin(user) {
+    if (!user) return false;
+    try {
+      const token = await user.getIdTokenResult();
+      if (token.claims && token.claims.isAdmin === true) return true;
+    } catch (_) {}
+    if (!db) return false;
+    try {
+      const [adminDoc, legacyAdminDoc] = await Promise.all([
+        db.collection('settings').doc('admin').get().catch(() => null),
+        db.collection('Settings').doc('Admin').get().catch(() => null)
+      ]);
+      for (const snapshot of [adminDoc, legacyAdminDoc]) {
+        if (!snapshot || !snapshot.exists) continue;
+        const data = snapshot.data();
+        const emails = Array.isArray(data.emails) ? data.emails : (Array.isArray(data.adminEmails) ? data.adminEmails : []);
+        if (emails.some(email => String(email).toLowerCase() === String(user.email || '').toLowerCase())) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  async function loadRemoteConfigPreservingFields() {
+    if (!db) return;
+    try {
+      const snapshot = await db.collection('settings').doc('app_links').get();
+      if (!snapshot.exists) return;
+      const data = snapshot.data();
+      let remote = null;
+      if (typeof data.configJson === 'string') {
+        try { remote = JSON.parse(data.configJson); } catch (_) {}
+      }
+      if (!remote) {
+        remote = {
+          projects: data.projectsJson ? JSON.parse(data.projectsJson) : undefined,
+          contacts: data.contactsJson ? JSON.parse(data.contactsJson) : undefined,
+          announcement: data.announcementJson ? JSON.parse(data.announcementJson) : undefined,
+          appLaunch: data.appLaunchJson ? JSON.parse(data.appLaunchJson) : undefined
+        };
+      } else if (data.appLaunchJson) {
+        try { remote.appLaunch = JSON.parse(data.appLaunchJson); } catch (_) {}
+      }
+      configState = {
+        ...JSON.parse(JSON.stringify(window.CBC_DEFAULT_CONFIG || {})),
+        ...configState,
+        ...remote,
+        appLaunch: {
+          ...((window.CBC_DEFAULT_CONFIG && window.CBC_DEFAULT_CONFIG.appLaunch) || {}),
+          ...(configState.appLaunch || {}),
+          ...(remote.appLaunch || {})
+        }
+      };
+      saveConfigLocal(configState);
+      renderAllEditors();
+    } catch (error) {
+      console.warn('Could not load remote Pages configuration:', error);
+    }
+  }
+
   try {
     if (window.firebase && window.CBC_FIREBASE_CONFIG) {
       if (!firebase.apps.length) {
@@ -820,7 +879,15 @@
         if (!auth) throw new Error('Authentication service not available');
         const cred = await auth.signInWithEmailAndPassword(email, pass);
         currentUser = cred.user;
+        const authorized = await isAuthorizedAdmin(currentUser);
+        if (!authorized) {
+          setAuthenticatedState(false);
+          errorEl.textContent = 'This signed-in account is not authorized to manage the Pages Admin.';
+          errorEl.style.display = 'block';
+          return;
+        }
         setAuthenticatedState(true, currentUser.email);
+        await loadRemoteConfigPreservingFields();
         showToast(`Signed in as ${currentUser.email}`, 'success');
       } catch (err) {
         console.error('Sign in error:', err);
@@ -843,7 +910,15 @@
         const provider = new firebase.auth.GoogleAuthProvider();
         const res = await auth.signInWithPopup(provider);
         currentUser = res.user;
+        const authorized = await isAuthorizedAdmin(currentUser);
+        if (!authorized) {
+          setAuthenticatedState(false);
+          errorEl.textContent = 'This signed-in account is not authorized to manage the Pages Admin.';
+          errorEl.style.display = 'block';
+          return;
+        }
         setAuthenticatedState(true, currentUser.email);
+        await loadRemoteConfigPreservingFields();
         showToast(`Signed in as ${currentUser.email}`, 'success');
       } catch (err) {
         console.error('Google login error:', err);
@@ -886,10 +961,21 @@
 
     // Check Firebase Auth state
     if (auth) {
-      auth.onAuthStateChanged(user => {
+      auth.onAuthStateChanged(async user => {
         if (user) {
           currentUser = user;
+          const authorized = await isAuthorizedAdmin(user);
+          if (!authorized) {
+            setAuthenticatedState(false);
+            const errorEl = document.getElementById('authErrorMsg');
+            if (errorEl) {
+              errorEl.textContent = 'This signed-in account is not authorized to manage the Pages Admin.';
+              errorEl.style.display = 'block';
+            }
+            return;
+          }
           setAuthenticatedState(true, user.email);
+          await loadRemoteConfigPreservingFields();
         } else {
           setAuthenticatedState(false);
         }

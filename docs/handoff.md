@@ -115,3 +115,42 @@ Implementation is limited to the two designated local feature branches. Producti
 - Full app Jest suite: 282 passed, 1 failed; the failure is an existing GAS payment source divergence against a pinned baseline, and no GAS file was edited.
 - Android APK rebuild: BLOCKED. No TWA build project or original keystore was found in the two repositories. Existing APK remains in app public/dist; it was not rebuilt, signed or published.
 - P08 human tests are WAITING_FOR_USER. No human test is passed.
+
+## Latest Pages correction
+
+- The public homepage now reads live Firestore settings/assistants_config, not data/assistant-catalogue.json.
+- Hidden, disabled, maintenance and wrong-country entries are filtered according to the main app rules.
+- Card clicks, Sign In and Create Account use delegated same-tab routing.
+- Header and footer link to Pages /admin.html and /projects.html.
+- Amber light and dark themes are dedicated to the front door, with system/light/dark preference controls.
+- 9/9 local static and parser tests pass.
+- Live deployed Pages and production Firestore were not changed.
+
+## Follow-up UI refinement handoff
+
+- Added a shared public header for the homepage and projects directory.
+- Fixed duplicate All filters by deduplicating categories case-insensitively; cards now show their first non-All category.
+- Added the pulsing logo and amber spinner loader for live catalogue retrieval.
+- Added styled support/resource icon containers.
+- Added a delayed, dismissible PWA invitation with standalone/appinstalled/native-prompt and iOS/Firefox manual instructions.
+- Native PWA detection is browser-dependent; Safari, Firefox and browsers without install APIs cannot be detected universally.
+- 12/12 local UI refinement tests pass.
+- Live Pages deployment was not changed.
+
+## Public clone and secret audit
+
+- The public clone does not contain GAS or Cloudflare endpoint literals from the new Pages implementation.
+- Registration and payment confirmation pages retrieve their operation route from public Firestore Admin-managed routing data rather than source literals.
+- Public support and resource links are loaded from settings/app_links; the new homepage has no bundled contact, email, phone or external support URL.
+- The public Firebase web API key/config is client configuration under authorized-domain controls and is not a private credential.
+- No private key, service-account JSON, OAuth token, refresh token or password was found in the reviewed public implementation source.
+
+## Payment test clarification
+
+The `paymentUxRegression.test.ts` GAS baseline failure is a source-drift guard, not a live payment execution test. The full suite reported 282 passing and 1 failing because `backend/GAS/Code.js` differs from a pinned baseline; the human reported payments and activation continued to work. It does not by itself prove or block payment runtime behavior, but it remains a regression-suite failure until the GAS source comparison is refreshed or the source drift is reviewed separately.
+
+## Firefox retest state
+
+- Human report: Firefox "Show me how" previously closed the modal.
+- Fix: the modal now keeps Firefox desktop/Android instructions visible with Back and Close actions.
+- Status: agent implementation PASS; human retest WAITING_FOR_USER.
