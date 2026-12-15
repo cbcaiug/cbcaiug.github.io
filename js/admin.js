@@ -18,6 +18,65 @@
   let auth = null;
   let db = null;
 
+  async function isAuthorizedAdmin(user) {
+    if (!user) return false;
+    try {
+      const token = await user.getIdTokenResult();
+      if (token.claims && token.claims.isAdmin === true) return true;
+    } catch (_) {}
+    if (!db) return false;
+    try {
+      const [adminDoc, legacyAdminDoc] = await Promise.all([
+        db.collection('settings').doc('admin').get().catch(() => null),
+        db.collection('Settings').doc('Admin').get().catch(() => null)
+      ]);
+      for (const snapshot of [adminDoc, legacyAdminDoc]) {
+        if (!snapshot || !snapshot.exists) continue;
+        const data = snapshot.data();
+        const emails = Array.isArray(data.emails) ? data.emails : (Array.isArray(data.adminEmails) ? data.adminEmails : []);
+        if (emails.some(email => String(email).toLowerCase() === String(user.email || '').toLowerCase())) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  async function loadRemoteConfigPreservingFields() {
+    if (!db) return;
+    try {
+      const snapshot = await db.collection('settings').doc('app_links').get();
+      if (!snapshot.exists) return;
+      const data = snapshot.data();
+      let remote = null;
+      if (typeof data.configJson === 'string') {
+        try { remote = JSON.parse(data.configJson); } catch (_) {}
+      }
+      if (!remote) {
+        remote = {
+          projects: data.projectsJson ? JSON.parse(data.projectsJson) : undefined,
+          contacts: data.contactsJson ? JSON.parse(data.contactsJson) : undefined,
+          announcement: data.announcementJson ? JSON.parse(data.announcementJson) : undefined,
+          appLaunch: data.appLaunchJson ? JSON.parse(data.appLaunchJson) : undefined
+        };
+      } else if (data.appLaunchJson) {
+        try { remote.appLaunch = JSON.parse(data.appLaunchJson); } catch (_) {}
+      }
+      configState = {
+        ...JSON.parse(JSON.stringify(window.CBC_DEFAULT_CONFIG || {})),
+        ...configState,
+        ...remote,
+        appLaunch: {
+          ...((window.CBC_DEFAULT_CONFIG && window.CBC_DEFAULT_CONFIG.appLaunch) || {}),
+          ...(configState.appLaunch || {}),
+          ...(remote.appLaunch || {})
+        }
+      };
+      saveConfigLocal(configState);
+      renderAllEditors();
+    } catch (error) {
+      console.warn('Could not load remote Pages configuration:', error);
+    }
+  }
+
   try {
     if (window.firebase && window.CBC_FIREBASE_CONFIG) {
       if (!firebase.apps.length) {
@@ -495,6 +554,41 @@
   }
 
   // Render Announcement Editor
+  function validateApplicationDestination(value) {
+    if (typeof value !== 'string') return null;
+    try {
+      const url = new URL(value.trim());
+      if (url.protocol !== 'https:' || url.username || url.password) return null;
+      if (url.hostname === 'cbcaiug.github.io') return null;
+      return url.origin + '/';
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function renderApplicationDestinationEditor() {
+    if (!configState.appLaunch) configState.appLaunch = { destination: 'https://cbcaiug.web.app/' };
+    const input = document.getElementById('applicationDestination');
+    const validateBtn = document.getElementById('validateApplicationDestination');
+    const status = document.getElementById('applicationDestinationStatus');
+    if (input) input.value = configState.appLaunch.destination || 'https://cbcaiug.web.app/';
+    if (input) {
+      input.oninput = (e) => {
+        configState.appLaunch.destination = e.target.value;
+        updateSyncStatus('Unsaved changes');
+        if (status) status.textContent = '';
+      };
+    }
+    if (validateBtn) {
+      validateBtn.onclick = () => {
+        const valid = validateApplicationDestination(input ? input.value : '');
+        if (status) status.textContent = valid
+          ? `Valid HTTPS destination: ${valid}`
+          : 'Invalid destination. Use an HTTPS origin and do not use cbcaiug.github.io.';
+      };
+    }
+  }
+
   function renderAnnouncementEditor() {
     const ann = configState.announcement || {};
     const enableCb = document.getElementById('announcementEnabled');
@@ -539,6 +633,7 @@
     renderProjectsEditor();
     renderContactsEditor();
     renderAnnouncementEditor();
+    renderApplicationDestinationEditor();
   }
 
   // Update Status Text
@@ -593,11 +688,20 @@
         }
       });
 
+      const appLaunchDestination = validateApplicationDestination(
+        configState.appLaunch && configState.appLaunch.destination
+      );
+      if (!appLaunchDestination) {
+        throw new Error('Application Destination must be a valid HTTPS origin.');
+      }
+      configState.appLaunch = { ...(configState.appLaunch || {}), destination: appLaunchDestination };
+
       const payload = {
         configJson: JSON.stringify(configState),
         projectsJson: JSON.stringify(configState.projects || []),
         contactsJson: JSON.stringify(configState.contacts || []),
         announcementJson: JSON.stringify(configState.announcement || {}),
+        appLaunchJson: JSON.stringify(configState.appLaunch),
         links: linksMap,
         version: Date.now(),
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -775,7 +879,15 @@
         if (!auth) throw new Error('Authentication service not available');
         const cred = await auth.signInWithEmailAndPassword(email, pass);
         currentUser = cred.user;
+        const authorized = await isAuthorizedAdmin(currentUser);
+        if (!authorized) {
+          setAuthenticatedState(false);
+          errorEl.textContent = 'This signed-in account is not authorized to manage the Pages Admin.';
+          errorEl.style.display = 'block';
+          return;
+        }
         setAuthenticatedState(true, currentUser.email);
+        await loadRemoteConfigPreservingFields();
         showToast(`Signed in as ${currentUser.email}`, 'success');
       } catch (err) {
         console.error('Sign in error:', err);
@@ -798,7 +910,15 @@
         const provider = new firebase.auth.GoogleAuthProvider();
         const res = await auth.signInWithPopup(provider);
         currentUser = res.user;
+        const authorized = await isAuthorizedAdmin(currentUser);
+        if (!authorized) {
+          setAuthenticatedState(false);
+          errorEl.textContent = 'This signed-in account is not authorized to manage the Pages Admin.';
+          errorEl.style.display = 'block';
+          return;
+        }
         setAuthenticatedState(true, currentUser.email);
+        await loadRemoteConfigPreservingFields();
         showToast(`Signed in as ${currentUser.email}`, 'success');
       } catch (err) {
         console.error('Google login error:', err);
@@ -841,10 +961,21 @@
 
     // Check Firebase Auth state
     if (auth) {
-      auth.onAuthStateChanged(user => {
+      auth.onAuthStateChanged(async user => {
         if (user) {
           currentUser = user;
+          const authorized = await isAuthorizedAdmin(user);
+          if (!authorized) {
+            setAuthenticatedState(false);
+            const errorEl = document.getElementById('authErrorMsg');
+            if (errorEl) {
+              errorEl.textContent = 'This signed-in account is not authorized to manage the Pages Admin.';
+              errorEl.style.display = 'block';
+            }
+            return;
+          }
           setAuthenticatedState(true, user.email);
+          await loadRemoteConfigPreservingFields();
         } else {
           setAuthenticatedState(false);
         }

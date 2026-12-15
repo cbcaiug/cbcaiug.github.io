@@ -51,7 +51,7 @@ Uganda's lower secondary Competency-Based Curriculum demands significant shifts 
 ## 🏗️ Zero-Hosting-Cost Architecture
 
 All systems in the ecosystem are engineered to run reliably without recurring monthly hosting fees:
-- **Public Entry & Projects Directory**: Hosted free via **GitHub Pages** (`cbcaiug.github.io`). The root page provides the branded public entry point and redirects visitors to the application.
+- **Public Entry & Projects Directory**: Hosted free via **GitHub Pages** (`cbcaiug.github.io`). The root page provides the permanent public front door and stays on Pages for passive visits.
 - **Application Frontend**: Hosted at **Firebase Hosting** (`cbcaiug.web.app`) and reached through the public entry URL (`cbcaiug.github.io`). The GitHub Pages repository contains the lightweight entry page and projects directory, not the main application source.
 - **Data & Synchronization**: Uses **Firebase** (Cloud Firestore + Firebase Authentication) for application services and live project-directory updates.
 - **Institutional Records**: Google Apps Script, Google Sheets, and Google Drive serve as durable, zero-cost databases for school documents and marksheets.
