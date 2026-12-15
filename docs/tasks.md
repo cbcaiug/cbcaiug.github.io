@@ -1,0 +1,114 @@
+# Task Tracker — GitHub Pages Front Door
+
+- Primary repository: cbcaiug/cbcaiug.github.io
+- Branch: feature/front-door-routing-build-continuity
+- Baseline: ac2089b771fc45d1b6430922b8bc44d84efb7930
+- Last updated: 2026-12-15
+- Status: P00 documentation setup; no product source edits
+
+## P00 — Baseline and continuity records
+- [x] P00-A001 Confirm GitHub Pages is the primary repository.
+- [x] P00-A002 Verify Pages main SHA and record baseline.
+- [x] P00-A003 Create clean feature branch from exact current main SHA.
+- [x] P00-A004 Verify initial branch compare to main is identical.
+- [x] P00-A005 Inspect README, index, 404, manifest, projects, Admin, JS, and redirects.
+- [x] P00-A006 Read Build Continuity skill and its three testing templates.
+- [x] P00-A007 Check root AGENTS.md and .github/copilot-instructions.md availability.
+- [x] P00-A008 Create the four core records and three testing records on this branch.
+- [ ] P00-A009 Fetch all seven records from the branch and verify full content and folder structure.
+- [ ] P00-A010 Record final documentation commit, test evidence and release Phase 0 ownership.
+
+## P01 — Read-only technical audit and shared-source proof
+- [ ] P01-A001 Re-read Pages branch and all nested instructions; record current SHA.
+- [ ] P01-A002 Re-read companion app main and instructions; inventory home, assistant registry, AuthModal, auth gates and URL intents.
+- [ ] P01-A003 Audit Pages Admin, current app_links schema/rules, PWA manifest and shortcut behaviour.
+- [ ] P01-A004 Locate Android/TWA project, current APK, original signing key, package identity and trusted origins.
+- [ ] P01-A005 Prove a maintainable shared home/catalogue source and reproducible cross-repo build/data route.
+- [ ] P01-A006 Verify GitHub workflow permissions and Firestore access boundaries without changing production data/rules.
+- [ ] P01-A007 Write docs/decisions/architecture.md with evidence, file map, trade-offs and limitations.
+- [ ] P01-A008 Present architecture decision for user review before P02.
+
+## P02 — GitHub Pages front door
+- [ ] P02-A001 Replace root auto-redirect with the public CBC AI Tool homepage.
+- [ ] P02-A002 Connect assistant catalogue to the approved single source; add search/categories where supported.
+- [ ] P02-A003 Make Sign In, Create Account, assistant launch and other gated actions same-tab intent routes.
+- [ ] P02-A004 Preserve direct support, updates, guides, tutorials, samples, social, subscription and payment links.
+- [ ] P02-A005 Replace forced 404 redirect with neutral branded not-found behaviour; preserve intentional routes.
+- [ ] P02-A006 Update canonical, SEO, Open Graph and structured metadata to Pages public identity.
+- [ ] P02-A007 Complete automated and human front-door acceptance tests.
+
+## P03 — Admin-managed destination
+- [ ] P03-A001 Verify settings/app_links schema and current Firestore rules.
+- [ ] P03-A002 Add Application Destination control in existing Pages Admin console.
+- [ ] P03-A003 Save appLaunch.destination without overwriting projects, contacts, links or announcements.
+- [ ] P03-A004 Validate HTTPS, supported bridge contract and safe allowed host rules.
+- [ ] P03-A005 Implement config caching and explicit unavailable state with no hardcoded Firebase fallback.
+- [ ] P03-A006 Complete Admin, preservation, permissions and resilience tests.
+
+## P04 — Runtime routing and auth/session handoff
+- [ ] P04-A001 Define versioned allowlisted login/signup/assistant/action intent contract and fixed return URL.
+- [ ] P04-A002 After fresh inspection and approval, create a separate app support branch from current app main; keep the earlier mistaken branch untouched.
+- [ ] P04-A003 Implement runtime entry-check using Firebase auth restoration at its own origin.
+- [ ] P04-A004 Implement passive authenticated continue and passive logged-out quiet return.
+- [ ] P04-A005 Consume explicit login/signup/assistant/other gated action intents.
+- [ ] P04-A006 Preserve pending assistant/action across the existing AuthModal authentication flow.
+- [ ] P04-A007 Prevent redirect loops, arbitrary return URLs, invalid intents and token exposure.
+- [ ] P04-A008 Complete authentication regression and human session tests.
+
+## P05 — PWA shortcut ownership
+- [ ] P05-A001 Audit current Pages shortcut/PWA behaviour before changes.
+- [ ] P05-A002 Place the existing shortcut/install affordance on the Pages front door without changing its behaviour.
+- [ ] P05-A003 Remove runtime app install button/modal and app-host install entry point.
+- [ ] P05-A004 Disable app-host installability only as needed; preserve unrelated cache/offline functionality.
+- [ ] P05-A005 Complete Pages shortcut and runtime-host installability tests.
+
+## P06 — Rebuild Android APK
+- [ ] P06-A001 Locate Android/TWA source, current APK, build instructions and original signing key.
+- [ ] P06-A002 Verify actual package ID, version, signing certificate SHA-256 and TWA metadata.
+- [ ] P06-A003 Set the fixed TWA start URL to https://cbcaiug.github.io/.
+- [ ] P06-A004 Generate/verify Pages Digital Asset Links using actual package and signing identity.
+- [ ] P06-A005 Build a signed APK preserving the original signing identity.
+- [ ] P06-A006 Test fresh install, upgrade, TWA verification and configured-destination behaviour on Android.
+- [ ] P06-A007 Publish only after approval as a GitHub Release asset; link from Pages, not Firebase.
+- [ ] P06-A008 Record release tag, APK checksum, signer fingerprint and rollback asset.
+
+## P07 — Security and regression
+- [ ] P07-A001 Verify public-read/Admin-write separation and absence of exposed secrets.
+- [ ] P07-A002 Test a disposable clone: public shell only; no privileged backend, sessions, private data or signing keys.
+- [ ] P07-A003 Verify no open redirect, unsafe destination scheme or hardcoded old runtime host.
+- [ ] P07-A004 Verify every non-auth public link stays direct and all gated actions stay same-tab.
+- [ ] P07-A005 Test desktop/mobile, accessibility, cache, slow-network and failure states.
+- [ ] P07-A006 Test origin changes, TWA trust, old APK install/upgrade and browser back behaviour.
+- [ ] P07-A007 Correct defects and rerun affected tests with new run IDs.
+- [ ] P07-A008 Obtain user acceptance before cutover.
+
+## P08 — Controlled release and handoff
+- [ ] P08-A001 Review phase evidence and unresolved risks.
+- [ ] P08-A002 Obtain separate approval to merge Pages branch to Pages main.
+- [ ] P08-A003 Obtain separate approval for any companion app merge/deployment.
+- [ ] P08-A004 Obtain separate approval for APK release and public download link.
+- [ ] P08-A005 Deploy Pages only after approval and verify live routing/configuration.
+- [ ] P08-A006 Verify all public bookmarks/install paths point to cbcaiug.github.io.
+- [ ] P08-A007 Update README and final handoff with SHAs, release/checksum, tests and rollback.
+- [ ] P08-A008 Close project only after required human tests pass and evidence is recorded.
+
+## Test task checklist
+- [ ] P00-T001–T003 Phase 0 branch, baseline and documentation verification.
+- [ ] P01-T001–T004 source, shared-data and permission audit.
+- [ ] P02-T001–T006 front-door rendering, catalogue, links, routes and accessibility.
+- [ ] P03-T001–T005 Admin setting, validation, preservation, access and resilience.
+- [ ] P04-T001–T008 passive/session/auth intents and security.
+- [ ] P05-T001–T005 shortcut preservation and runtime-host installability.
+- [ ] P06-T001–T008 signing, TWA start, assetlinks, device install and GitHub Release.
+- [ ] P07-T001–T008 security, clone, link regression, device and rollback.
+- [ ] P08-T001–T005 release approval, live checks, APK install and final handoff.
+
+## Session Log
+
+### 2026-12-15 — Phase 0 setup
+- Verified Pages main at ac2089b771fc45d1b6430922b8bc44d84efb7930.
+- Created feature/front-door-routing-build-continuity from that exact SHA; initial comparison was identical (0 ahead, 0 behind).
+- Read the current Build Continuity skill and its three test templates.
+- Inspected the Pages redirect root, 404, manifest, projects portal, Admin, JS defaults/app logic and redirect rules.
+- Created the complete phased plan and structure record. No product source code, Firestore production data/rules, APK or deployment was changed.
+- Next: complete all seven documentation records, read them back from this branch, record P00-T003, and release Phase 0 ownership.
