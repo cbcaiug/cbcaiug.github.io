@@ -58,6 +58,13 @@ test('Pages has install control and app host no install affordance', () => {
   assert.equal(appSource.includes('beforeinstallprompt'), false);
 });
 
+test('install control is a labelled header action outside the mobile drawer', () => {
+  const header = fs.readFileSync(path.join(__dirname, '..', 'js', 'public-header.js'), 'utf8');
+  assert.match(header, /id="installShortcut" class="fd-header-install"/);
+  assert.match(header, /<span>Install<\/span>/);
+  assert.equal(header.includes('id="installShortcut" class="fd-icon-btn"'), false);
+});
+
 test('Firestore nested assistant metadata is parsed and filtered', () => {
   const doc = {
     fields: {

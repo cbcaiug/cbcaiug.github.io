@@ -57,6 +57,9 @@ button, input { font: inherit; }
 .fd-header-inner { min-height: 68px; display: flex; align-items: center; gap: 16px; }
 .fd-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
 .fd-brand img { width: 36px; height: 36px; border-radius: 9px; }
+.fd-header-install { margin-left: auto; min-height: 38px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--fd-border); border-radius: 9px; background: var(--fd-surface); color: var(--fd-text-secondary); padding: 8px 11px; cursor: pointer; font-size: 14px; font-weight: 700; }
+.fd-header-install:hover { border-color: var(--fd-brand); color: var(--fd-brand); background: var(--fd-brand-light); }
+.fd-header-with-install .fd-nav { margin-left: 0; }
 .fd-nav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .fd-nav a, .fd-nav button {
   border: 0; background: transparent; color: var(--fd-text-secondary); text-decoration: none;
@@ -155,6 +158,7 @@ button, input { font: inherit; }
   .fd-container { width: min(100% - 24px, 1120px); }
   .fd-header-inner { min-height: 60px; }
   .fd-brand span { display: none; }
+  .fd-header-install { margin-left: 0; min-height: 38px; padding-inline: 10px; }
   .fd-nav { gap: 2px; }
   .fd-nav .fd-nav-text { display: none; }
   .fd-nav a, .fd-nav button { padding-inline: 8px; }

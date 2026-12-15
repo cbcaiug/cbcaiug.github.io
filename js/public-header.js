@@ -11,7 +11,7 @@
   function buildHeader() {
     const page = currentPage();
     const header = document.createElement('header');
-    header.className = 'fd-header';
+    header.className = `fd-header${page !== 'admin' ? ' fd-header-with-install' : ''}`;
     header.dataset.publicHeader = 'true';
     header.innerHTML = `
       <div class="fd-container fd-header-inner">
@@ -19,6 +19,7 @@
           <img src="/android-chrome-192x192.png" alt="" width="36" height="36">
           <span>The CBC AI Tool</span>
         </a>
+        ${page !== 'admin' ? '<button type="button" id="installShortcut" class="fd-header-install" aria-label="Install CBC AI Tool" title="Install"><i class="fas fa-download" aria-hidden="true"></i><span>Install</span></button>' : ''}
         <button type="button" class="fd-mobile-menu" aria-expanded="false" aria-controls="public-primary-nav" aria-label="Open navigation">
           <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
@@ -32,7 +33,6 @@
             <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
             <span class="fd-nav-control-label">Theme</span>
           </button>
-          ${page !== 'admin' ? '<button type="button" id="installShortcut" class="fd-icon-btn" aria-label="Add Pages shortcut" title="Add Shortcut"><i class="fas fa-laptop-house" aria-hidden="true"></i><span class="fd-nav-control-label">Add to Home Screen</span></button>' : ''}
           ${page !== 'admin' ? '<button type="button" class="fd-btn fd-btn-primary" data-cbc-signin>Sign In</button><button type="button" class="fd-btn fd-btn-secondary" data-cbc-signup>Create Account</button>' : ''}
         </nav>
       </div>`;
