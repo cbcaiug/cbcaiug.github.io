@@ -30,8 +30,9 @@
           <a href="/admin.html" ${page === 'admin' ? 'aria-current="page"' : ''}><span class="fd-nav-text">Admin</span></a>
           <button type="button" id="themeToggle" class="fd-icon-btn" aria-label="Change theme" title="Theme: System">
             <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+            <span class="fd-nav-control-label">Theme</span>
           </button>
-          ${page !== 'admin' ? '<button type="button" id="installShortcut" class="fd-icon-btn" aria-label="Add Pages shortcut" title="Add Shortcut"><i class="fas fa-laptop-house" aria-hidden="true"></i></button>' : ''}
+          ${page !== 'admin' ? '<button type="button" id="installShortcut" class="fd-icon-btn" aria-label="Add Pages shortcut" title="Add Shortcut"><i class="fas fa-laptop-house" aria-hidden="true"></i><span class="fd-nav-control-label">Add to Home Screen</span></button>' : ''}
           ${page !== 'admin' ? '<button type="button" class="fd-btn fd-btn-primary" data-cbc-signin>Sign In</button><button type="button" class="fd-btn fd-btn-secondary" data-cbc-signup>Create Account</button>' : ''}
         </nav>
       </div>`;

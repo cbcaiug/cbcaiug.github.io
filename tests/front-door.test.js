@@ -144,6 +144,18 @@ test('loader, resource icons and install invitation are present', () => {
   assert.equal(install.includes('appinstalled'), true);
 });
 
+test('mobile front door keeps content in the viewport, exposes drawer labels and bounds install dialog', () => {
+  const styles = fs.readFileSync(path.join(__dirname, '..', 'css', 'front-door.css'), 'utf8');
+  assert.match(styles, /html \{[^}]*overflow-x: clip/);
+  assert.match(styles, /body \{[\s\S]*?overflow-x: clip/);
+  assert.match(styles, /\.fd-nav\.is-open \.fd-nav-text \{ display: inline; \}/);
+  assert.match(styles, /\.fd-nav\.is-open \.fd-nav-control-label \{ display: inline; \}/);
+  assert.match(styles, /\.fd-nav\.is-open \.fd-icon-btn \{ width: auto; min-width: 0;[\s\S]*?border: 0 !important; background: transparent !important/);
+  assert.match(styles, /\.fd-nav\.is-open \.fd-btn \{ width: fit-content; align-self: flex-start; \}/);
+  assert.match(styles, /\.fd-install-dialog \{[\s\S]*?max-height: calc\(100dvh - 24px\)/);
+  assert.match(styles, /\.fd-install-brand > div \{ min-width: 0; \}/);
+});
+
 test('Firefox install action keeps instructions inside modal and distinguishes platforms', () => {
   const install = fs.readFileSync(path.join(__dirname, '..', 'js', 'front-door-install.js'), 'utf8');
   assert.equal(install.includes('firefox-desktop'), true);
