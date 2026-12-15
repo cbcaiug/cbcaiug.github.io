@@ -764,6 +764,9 @@
         <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
         Announcements
       </button>
+      <button class="tab-btn" data-tab="tabApplication">
+        Application Destination
+      </button>
       <button class="tab-btn" data-tab="tabBackup">
         <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Backup
@@ -833,7 +836,23 @@
       </div>
     </section>
 
-    <!-- SECTION 4: BACKUP & RESTORE -->
+    <!-- SECTION 4: APPLICATION DESTINATION -->
+    <section id="tabApplication" class="editor-section">
+      <div class="editable-card">
+        <h3 style="font-size:1.15rem; margin-bottom:8px;">Application Destination</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:20px;">
+          HTTPS origin for sign-in and assistant actions. The public front door remains at cbcaiug.github.io.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="applicationDestination">Configured HTTPS destination</label>
+          <input type="url" id="applicationDestination" class="form-input" placeholder="https://cbcaiug.web.app/" required>
+        </div>
+        <button type="button" id="validateApplicationDestination" class="btn btn-secondary">Validate Destination</button>
+        <p id="applicationDestinationStatus" style="margin-top:12px;font-size:0.82rem;color:var(--text-muted);" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BACKUP & RESTORE -->
     <section id="tabBackup" class="editor-section">
       <div class="editable-card">
         <h3 style="font-size:1.15rem; margin-bottom:8px;">Configuration Export & Import</h3>

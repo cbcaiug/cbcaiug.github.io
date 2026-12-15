@@ -189,6 +189,14 @@ P01 is a design gate: no P02 implementation until the shared-source strategy and
 
 Do not merge, deploy, mutate production settings/rules, change signing identity or publish APK without separate explicit approval.
 
+## Revised execution workflow — consolidated human acceptance
+
+Implementation phases P01 through P07 are to be completed continuously on the designated feature branches. P02, P03, P04, P05 and P07 do not pause for phase-by-phase human acceptance. Automated tests continue after each phase and defects are fixed before the next phase.
+
+The architecture decision for P01 is an implementation gate based on recorded evidence, alternatives and trade-offs, but it is not a separate human approval meeting. Reversible implementation proceeds after the architecture decision is written.
+
+All human-device and human-judgment tests are consolidated into P08 final integrated acceptance. P08 remains unpassed until the human tester performs the ordered checklist and reports the actual result. P08 is not treated as complete because an implementation candidate exists or automated tests pass.
+
 ## Known constraints and open questions
 
 - Firebase Spark APK restriction is verified in Firebase documentation; GitHub Releases is the chosen binary distribution.

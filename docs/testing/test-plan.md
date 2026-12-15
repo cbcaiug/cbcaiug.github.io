@@ -19,7 +19,7 @@ Use test Firestore documents and non-production destinations for writes. Do not 
 | Phase | Required tests | Human tests | Acceptance rule | Status |
 |---|---|---|---|---|
 | P00 Baseline | P00-T001–T003 | No | Correct branch and seven continuity files verified | COMPLETE |
-| P01 Audit | P01-T001–T004 | No | Source map and shared-source decision documented | NOT_STARTED |
+| P01 Audit | P01-T001–T004 | No | Source map and shared-source decision documented | COMPLETE_WITH_LOCAL_EVIDENCE |
 | P02 Front door | P02-T001–T006 | Yes | Root, catalogue, links and same-tab routing pass | NOT_STARTED |
 | P03 Admin config | P03-T001–T005 | Yes | Safe Admin setting; changing target needs no code/deploy | NOT_STARTED |
 | P04 Session bridge | P04-T001–T008 | Yes | Auth/session flows pass without loops or token leaks | NOT_STARTED |
@@ -27,6 +27,12 @@ Use test Firestore documents and non-production destinations for writes. Do not 
 | P06 APK | P06-T001–T008 | Yes | Original signing identity, Pages start, TWA and release validated | NOT_STARTED |
 | P07 Security/regression | P07-T001–T008 | Yes | No unresolved critical/high issues; regression and clone checks pass | NOT_STARTED |
 | P08 Cutover | P08-T001–T005 | Yes | Separate approvals and live verification complete | NOT_STARTED |
+
+## Revised consolidated acceptance workflow
+
+P01–P07 may proceed without phase-by-phase human testing. Automated tests are run continuously after implementation phases and defects are fixed before the next phase. Human judgement and real-device tests are not simulated or inferred.
+
+P08 is the sole human acceptance stage. It combines P02-T005, P03-T003, P04-T001/T003/T004/T007, P05-T001/T003, P06-T005/T006 and P07-T004 into one ordered integrated checklist. The legacy test IDs remain in this catalogue and execution log, but their PASS/FAIL status is determined only by the human's actual P08 result. Pending human tests remain WAITING_FOR_USER until the human tester reports them.
 
 ## Test cases
 

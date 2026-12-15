@@ -96,3 +96,22 @@ P01 must document the exact source files, workflows, risks, shared data/UI limit
 ## Exact next action
 
 Wait for the user's review/approval to begin P01. On approval, perform the required fresh-state review first: read all current instructions and all four core project records plus the three testing records; inspect live branch/worktree state; report the current state and precise proposed audit scope; end the review with STATUS: AWAITING HUMAN APPROVAL. Do not mutate files or start implementation during that review.
+
+## Revised execution authority
+
+The user's current instruction changes the execution workflow: P01–P07 implementation proceeds continuously and P02–P07 do not pause for phase-by-phase human acceptance. P01 architecture documentation is not a separate approval meeting. P08 will present one integrated human acceptance checklist, and those human tests remain WAITING_FOR_USER until the human tester reports actual results.
+
+Implementation is limited to the two designated local feature branches. Production deployment, Firebase/Firestore writes, authentication/routing changes in production, Cloud/deployment writes, commits, pushes, merges, APK publication, signing-key changes and release creation remain separately approved operations.
+
+## Implementation-state handoff
+
+- P01 architecture was documented in docs/decisions/architecture.md; implementation proceeds without a separate architecture-review pause.
+- Pages feature branch contains the public homepage, catalogue JSON, destination Admin control, bounded intent routing and Asset Links source.
+- App feature branch feature/front-door-routing-app-support was created from origin/main and contains intent handling, public catalogue consumption and app-host install UI/manifest affordance removal.
+- Automated Pages tests: 6/6 passed.
+- App type-check: passed.
+- App production build: passed, with generated public/version.json changes.
+- App focused intent tests: 4/4 passed.
+- Full app Jest suite: 282 passed, 1 failed; the failure is an existing GAS payment source divergence against a pinned baseline, and no GAS file was edited.
+- Android APK rebuild: BLOCKED. No TWA build project or original keystore was found in the two repositories. Existing APK remains in app public/dist; it was not rebuilt, signed or published.
+- P08 human tests are WAITING_FOR_USER. No human test is passed.

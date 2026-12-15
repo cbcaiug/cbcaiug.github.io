@@ -1,171 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Primary Meta Tags -->
-    <title>The CBC AI Tool - AI Educational Assistant for Uganda's CBC</title>
-    <meta name="title" content="The CBC AI Tool - AI Educational Assistant for Uganda's CBC">
-    <meta name="description" content="An AI-powered educational assistant for Ugandan teachers. Generate NCDC-aligned lesson plans, schemes of work, assessment scenarios, and teaching resources for the Competency-Based Curriculum.">
-    <meta name="keywords" content="CBC Uganda, NCDC, AI teacher assistant, lesson plans Uganda, scheme of work generator, educational AI, Uganda teachers, competency based curriculum">
-    <meta name="author" content="The CBC AI Tool">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Google Site Verification (Both tokens) -->
-    <meta name="google-site-verification" content="google62667515b3837382">
-    <meta name="google-site-verification" content="YHll-evpFgQmfiiq2xNT5nkTSrrb8esLEPbab58YwRQ">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://cbcaiug.github.io/">
-    
-    <!-- Favicon Package -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#1e293b">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://cbcaiug.github.io/">
-    <meta property="og:site_name" content="The CBC AI Tool">
-    <meta property="og:title" content="The CBC AI Tool - AI Educational Assistant for Uganda">
-    <meta property="og:description" content="Generate NCDC-aligned lesson plans, schemes of work, assessment scenarios, and teaching resources for Uganda's Competency-Based Curriculum.">
-    <meta property="og:image" content="https://cbcaiug.github.io/android-chrome-512x512.png">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://cbcaiug.github.io/">
-    <meta name="twitter:title" content="The CBC AI Tool - AI Educational Assistant">
-    <meta name="twitter:description" content="Generate NCDC-aligned lesson plans, schemes of work, assessment scenarios, and teaching resources for Uganda's Competency-Based Curriculum.">
-    <meta name="twitter:image" content="https://cbcaiug.github.io/android-chrome-512x512.png">
-    
-    <!-- Structured Data for Google -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "The CBC AI Tool",
-      "alternateName": "CBC AI Educational Assistant",
-      "url": "https://cbcaiug.github.io/",
-      "applicationUrl": "https://cbcaiug.web.app/",
-      "description": "AI-powered educational assistant for Uganda's Competency-Based Curriculum. Generate NCDC-aligned lesson plans, schemes of work, assessment scenarios, and teaching resources.",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web Browser, Android, iOS",
-      "image": "https://cbcaiug.github.io/android-chrome-512x512.png",
-      "screenshot": "https://cbcaiug.github.io/android-chrome-512x512.png",
-      "publisher": {
-        "@type": "Organization",
-        "name": "The CBC AI Tool",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://cbcaiug.github.io/android-chrome-512x512.png"
-        }
-      },
-      "featureList": [
-        "NCDC-aligned lesson plan generation",
-        "Scheme of work creation",
-        "Assessment item writing",
-        "Educational content generation",
-        "Curriculum-specific AI assistants",
-        "Multi-subject support (Biology, Chemistry, Mathematics)",
-        "Biblical integration options",
-        "Canvas editing mode",
-        "Voice input support"
-      ],
-      "inLanguage": "en-UG"
-    }
-    </script>
-    
-    <!-- Delayed redirect: metadata remains available; JavaScript preserves query and hash. -->
-    <meta http-equiv="refresh" content="2; url=https://cbcaiug.web.app/">
-    
-    <style>
-        body {
-            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            color: #e2e8f0;
-            text-align: center;
-            margin: 0;
-            padding: 20px;
-        }
-        .logo {
-            width: 120px;
-            height: 120px;
-            margin-bottom: 24px;
-            animation: fadeIn 0.5s ease-in;
-        }
-        h1 {
-            font-size: 32px;
-            font-weight: 800;
-            margin: 0 0 12px 0;
-            color: #ffffff;
-            animation: fadeIn 0.6s ease-in;
-        }
-        .subtitle {
-            font-size: 16px;
-            color: #94a3b8;
-            margin-bottom: 32px;
-            animation: fadeIn 0.7s ease-in;
-        }
-        .redirect-message {
-            font-size: 14px;
-            color: #cbd5e1;
-            animation: fadeIn 0.8s ease-in;
-        }
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #334155;
-            border-top: 4px solid #3b82f6;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 24px auto;
-        }
-        a {
-            color: #3b82f6;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
-    
-    <script>
-        // Smart Redirect: Preserves query params like ?assistant=...
-        // Slight delay (1000ms) allows crawlers to read metadata
-        setTimeout(function() {
-            window.location.replace("https://cbcaiug.web.app/" + window.location.search + window.location.hash);
-        }, 1000);
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The CBC AI Tool - AI Educational Assistant for Uganda's CBC</title>
+  <meta name="description" content="AI educational assistants for Ugandan teachers: lesson plans, schemes of work, assessment items, tutoring and professional learning.">
+  <meta name="author" content="The CBC AI Tool">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="google62667515b3837382">
+  <link rel="canonical" href="https://cbcaiug.github.io/">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0a0e14">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cbcaiug.github.io/">
+  <meta property="og:site_name" content="The CBC AI Tool">
+  <meta property="og:title" content="The CBC AI Tool - AI Educational Assistant for Uganda">
+  <meta property="og:description" content="NCDC-aligned AI tools for Ugandan educators.">
+  <meta property="og:image" content="https://cbcaiug.github.io/android-chrome-512x512.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"The CBC AI Tool",
+    "url":"https://cbcaiug.github.io/",
+    "applicationCategory":"EducationalApplication",
+    "operatingSystem":"Web Browser, Android"
+  }
+  </script>
 </head>
 <body>
-    <img src="/android-chrome-192x192.png" alt="The CBC AI Tool Logo" class="logo">
-    <h1>The CBC AI Tool</h1>
-    <p class="subtitle">AI Educational Assistant for Uganda's CBC</p>
-    <div class="spinner"></div>
-    <p class="redirect-message">Redirecting you to the app...</p>
-    <p style="font-size: 12px; margin-top: 16px; opacity: 0.7;">
-        If not redirected automatically, 
-        <a href="https://cbcaiug.web.app/">click here</a>.
-    </p>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="page-wrapper">
+    <aside id="announcementBar" class="announcement-bar" role="complementary" aria-label="Announcement"></aside>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="/" class="brand-group" aria-label="CBC AI Tool home">
+            <img src="/android-chrome-192x192.png" alt="" class="brand-logo" width="36" height="36">
+            <span class="brand-name">CBC AI Tool</span>
+          </a>
+          <nav class="nav-actions" aria-label="Primary">
+            <a href="#assistants" class="nav-link">Assistants</a>
+            <a href="#connect" class="nav-link">Contact</a>
+            <button type="button" id="installShortcut" class="btn btn-secondary">Add Shortcut</button>
+            <button type="button" class="btn btn-primary" data-cbc-passive-check>Sign In</button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container">
+          <h1 class="hero-title">AI Tools Built for<br><span class="highlight-text">Uganda's CBC Teachers</span></h1>
+          <p class="hero-description">Create lesson plans, schemes of work, assessment items and educational resources aligned to Uganda's Competency-Based Curriculum.</p>
+          <div class="hero-cta-group">
+            <a href="#assistants" class="btn btn-primary">Explore Assistants</a>
+            <button type="button" class="btn btn-secondary" data-cbc-signup>Create Account</button>
+          </div>
+          <div id="destinationUnavailable" class="announcement-bar" hidden role="alert">
+            The application destination is unavailable. Public resources remain accessible.
+          </div>
+        </div>
+      </section>
+
+      <section id="assistants" class="container" style="padding-top:24px;">
+        <div class="filter-bar">
+          <h2 class="section-title">CBC AI Assistants</h2>
+          <div id="assistantFilters" class="filter-controls"></div>
+        </div>
+        <div id="assistantGrid" class="projects-grid" aria-live="polite">
+          <article class="project-card"><div class="card-body"><h3 class="project-title">Loading assistants...</h3></div></article>
+        </div>
+      </section>
+
+      <section id="connect" class="connect-section">
+        <div class="container">
+          <h2 class="section-title">Support and Resources</h2>
+          <p class="section-desc">Public resources remain available without signing in.</p>
+          <div class="connect-grid">
+            <a class="connect-card" href="https://whatsapp.com/channel/0029Vb6cj6J5vKAGEYH1Fk1d" target="_blank" rel="noopener noreferrer"><strong>WhatsApp Updates</strong><span>News and feature updates</span></a>
+            <a class="connect-card" href="https://wa.me/256750470234" target="_blank" rel="noopener noreferrer"><strong>Direct Support</strong><span>Chat on WhatsApp</span></a>
+            <a class="connect-card" href="https://youtube.com/@derrickmusamali" target="_blank" rel="noopener noreferrer"><strong>Tutorials</strong><span>Video guides</span></a>
+            <a class="connect-card" href="/projects.html"><strong>Projects</strong><span>Explore the CBC AI ecosystem</span></a>
+            <a class="connect-card" href="/register.html"><strong>Training Registration</strong><span>Register for workshops</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; <span id="footerYear"></span> The CBC AI Tool</p>
+      </div>
+    </footer>
+  </div>
+  <script src="/js/config-defaults.js"></script>
+  <script src="/js/front-door.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    let pagesInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      pagesInstallPrompt = event;
+    });
+    document.getElementById('installShortcut').addEventListener('click', async () => {
+      if (pagesInstallPrompt) {
+        await pagesInstallPrompt.prompt();
+        pagesInstallPrompt = null;
+      } else {
+        alert("To add the CBC AI Tool shortcut, use your browser menu and choose Add to Home Screen or Install.");
+      }
+    });
+    fetch('/data/assistant-catalogue.json')
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Catalogue unavailable')))
+      .then((catalogue) => {
+        const grid = document.getElementById('assistantGrid');
+        const filters = document.getElementById('assistantFilters');
+        const categories = ['All', ...new Set(catalogue.assistants.map((item) => item.category))];
+        filters.innerHTML = categories.map((category) => '<button type="button" class="filter-chip" data-category="' + category + '">' + category + '</button>').join('');
+        function render(category) {
+          const visible = catalogue.assistants.filter((item) => category === 'All' || item.category === category);
+          grid.innerHTML = visible.map((item) => '<article class="project-card"><div class="card-body"><h3 class="project-title">' + item.name + '</h3><p class="project-desc">' + item.description + '</p><span class="project-category">' + item.category + '</span></div><div class="card-footer"><button type="button" class="card-link-btn" data-cbc-assistant="' + item.id + '">Launch Assistant</button></div></article>').join('');
+        }
+        filters.addEventListener('click', (event) => {
+          const category = event.target.getAttribute('data-category');
+          if (category) render(category);
+        });
+        render('All');
+        if (window.CBCFrontDoor) {
+          document.querySelectorAll('[data-cbc-assistant]').forEach((button) => {
+            button.addEventListener('click', async (event) => {
+              event.preventDefault();
+              const target = window.CBCFrontDoor.getDestination() || await window.CBCFrontDoor.loadDestination();
+              const id = button.getAttribute('data-cbc-assistant');
+              const assistant = catalogue.assistants.find((item) => item.id === id);
+              if (!assistant) return;
+              window.CBCFrontDoor.navigateToDestination(target, { entry: 'explicit', intent: 'assistant', assistantId: assistant.name });
+            });
+          });
+        }
+      })
+      .catch(() => {
+        document.getElementById('assistantGrid').innerHTML = '<article class="project-card"><div class="card-body"><h3 class="project-title">Assistant catalogue unavailable</h3><p class="project-desc">Public information and support links remain available.</p></div></article>';
+      });
+  </script>
 </body>
 </html>

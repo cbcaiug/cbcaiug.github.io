@@ -82,6 +82,9 @@
     if (fields.announcementJson && fields.announcementJson.stringValue) {
       try { result.announcement = JSON.parse(fields.announcementJson.stringValue); } catch (_) {}
     }
+    if (fields.appLaunchJson && fields.appLaunchJson.stringValue) {
+      try { result.appLaunch = JSON.parse(fields.appLaunchJson.stringValue); } catch (_) {}
+    }
 
     return result;
   }
@@ -148,6 +151,9 @@
 
     if (Array.isArray(overrides.customLinks)) {
       merged.customLinks = overrides.customLinks;
+    }
+    if (overrides.appLaunch) {
+      merged.appLaunch = { ...(base.appLaunch || {}), ...overrides.appLaunch };
     }
 
     return merged;
@@ -250,6 +256,7 @@
       
       const targetUrl = project.url || '#';
       const isExternal = targetUrl.startsWith('http');
+      const isCbcAiTool = project.id === 'cbc-ai-tool';
 
       // Status badge styling
       const statusText = project.status || 'Live';
@@ -296,8 +303,8 @@
 
           <div class="card-footer">
             ${isLaunchEnabled ? `
-              <a href="${escapeHtml(targetUrl)}" 
-                 ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} 
+              <a href="${escapeHtml(targetUrl)}"
+                 ${isCbcAiTool ? 'data-cbc-action="home"' : (isExternal ? 'target="_blank" rel="noopener noreferrer"' : '')}
                  class="card-link-btn"
                  aria-label="Open ${escapeHtml(project.title)}">
                 <span>${escapeHtml(launchBtnLabel)}</span>

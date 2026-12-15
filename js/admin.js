@@ -495,6 +495,41 @@
   }
 
   // Render Announcement Editor
+  function validateApplicationDestination(value) {
+    if (typeof value !== 'string') return null;
+    try {
+      const url = new URL(value.trim());
+      if (url.protocol !== 'https:' || url.username || url.password) return null;
+      if (url.hostname === 'cbcaiug.github.io') return null;
+      return url.origin + '/';
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function renderApplicationDestinationEditor() {
+    if (!configState.appLaunch) configState.appLaunch = { destination: 'https://cbcaiug.web.app/' };
+    const input = document.getElementById('applicationDestination');
+    const validateBtn = document.getElementById('validateApplicationDestination');
+    const status = document.getElementById('applicationDestinationStatus');
+    if (input) input.value = configState.appLaunch.destination || 'https://cbcaiug.web.app/';
+    if (input) {
+      input.oninput = (e) => {
+        configState.appLaunch.destination = e.target.value;
+        updateSyncStatus('Unsaved changes');
+        if (status) status.textContent = '';
+      };
+    }
+    if (validateBtn) {
+      validateBtn.onclick = () => {
+        const valid = validateApplicationDestination(input ? input.value : '');
+        if (status) status.textContent = valid
+          ? `Valid HTTPS destination: ${valid}`
+          : 'Invalid destination. Use an HTTPS origin and do not use cbcaiug.github.io.';
+      };
+    }
+  }
+
   function renderAnnouncementEditor() {
     const ann = configState.announcement || {};
     const enableCb = document.getElementById('announcementEnabled');
@@ -539,6 +574,7 @@
     renderProjectsEditor();
     renderContactsEditor();
     renderAnnouncementEditor();
+    renderApplicationDestinationEditor();
   }
 
   // Update Status Text
@@ -593,11 +629,20 @@
         }
       });
 
+      const appLaunchDestination = validateApplicationDestination(
+        configState.appLaunch && configState.appLaunch.destination
+      );
+      if (!appLaunchDestination) {
+        throw new Error('Application Destination must be a valid HTTPS origin.');
+      }
+      configState.appLaunch = { ...(configState.appLaunch || {}), destination: appLaunchDestination };
+
       const payload = {
         configJson: JSON.stringify(configState),
         projectsJson: JSON.stringify(configState.projects || []),
         contactsJson: JSON.stringify(configState.contacts || []),
         announcementJson: JSON.stringify(configState.announcement || {}),
+        appLaunchJson: JSON.stringify(configState.appLaunch),
         links: linksMap,
         version: Date.now(),
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()

@@ -12,6 +12,9 @@ window.CBC_FIREBASE_CONFIG = {
 };
 
 window.CBC_DEFAULT_CONFIG = {
+  appLaunch: {
+    destination: "https://cbcaiug.web.app/"
+  },
   announcement: {
     enabled: false,
     badge: "New",

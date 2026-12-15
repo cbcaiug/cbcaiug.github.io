@@ -4,6 +4,20 @@ This file is the queue of tests that need the user or another human to inspect, 
 
 ## Pending user tests
 
+## Revised workflow: consolidated P08 acceptance
+
+The human tester will not be asked to perform phase-by-phase acceptance during P01–P07. At the end of P07, retain these existing test IDs and perform them once as the ordered integrated P08 checklist below. Do not mark any result PASS until the human tester reports the actual result.
+
+P08 consolidated checklist will cover:
+1. Public homepage and passive visits.
+2. Admin configuration and changing the app destination.
+3. Sign-in, sign-out and returning-user behaviour.
+4. Assistant selection, URL-intent preservation and authentication.
+5. Public links and navigation.
+6. Pages shortcut/PWA installation and behaviour.
+7. Android APK installation, TWA launch, upgrades and routing.
+8. Desktop and mobile end-to-end workflows.
+
 ### P02-T005 — Review front-door experience on desktop and phone
 - Phase/task: P02 / P02-A007.
 - Why human involvement is required: The user must judge the homepage design, navigation and mobile usability.
@@ -113,3 +127,59 @@ This file is the queue of tests that need the user or another human to inspect, 
 
 ## Completed or closed user tests
 None.
+
+## P08 — Consolidated integrated human acceptance checklist
+
+Status: WAITING_FOR_USER. Complete all sections against one integrated candidate. Record PASS/FAIL and observations in each section.
+
+### 1. Public homepage and passive visits
+- Open `https://cbcaiug.github.io/` in a clean browser profile.
+- Wait at least 10 seconds.
+- Expected: the public homepage remains at the Pages URL and does not redirect while passive.
+- Record: PASS/FAIL, browser/device, observed URL, screenshots.
+
+### 2. Admin destination change
+- Sign in to Pages Admin.
+- Find Application Destination and change it from the test destination to a second approved test destination.
+- Save and publish the existing configuration.
+- Expected: the existing projects, links and announcement settings remain unchanged; the new HTTPS destination takes effect without a source edit or Pages redeploy.
+- Record: PASS/FAIL, saved value and observations. Do not report credentials.
+
+### 3. Sign-in, sign-out and returning-user behaviour
+- Sign in at the configured app destination.
+- Open Pages in the same browser profile and test passive entry.
+- Sign out, open Pages again, and test Sign In/Create Account.
+- Expected: returning signed-in users continue without a passive AuthModal; signed-out users can sign in explicitly; sign-out does not create redirect loops.
+- Record: PASS/FAIL for each state and browser context.
+
+### 4. Assistant selection and authentication intent
+- In a logged-out profile, select an assistant on Pages and complete sign-in.
+- Repeat with another assistant while already signed in.
+- Expected: the correct assistant opens exactly once after sign-in, pending intent survives, and navigation remains in the same tab.
+- Record: PASS/FAIL, assistant names and duplicate-launch observations.
+
+### 5. Public links and navigation
+- Test support, WhatsApp channel, direct WhatsApp, tutorials, samples, guides, social links, subscriptions/payments and registration.
+- Expected: public links remain direct and do not invoke authentication.
+- Record: PASS/FAIL and each broken or unexpected link.
+
+### 6. Pages shortcut/PWA
+- Open Pages on the target phone/browser and use the existing shortcut/install action.
+- Launch the shortcut and inspect the address.
+- Open the runtime app host separately.
+- Expected: Pages shortcut behavior is unchanged and starts at cbcaiug.github.io; runtime app does not offer the CBC AI install control.
+- Record: PASS/FAIL, phone/browser version and screenshot.
+
+### 7. Android TWA/APK
+- Human test only when a candidate APK exists and is approved for distribution testing.
+- Verify SHA-256 before installation.
+- Test fresh install and, if safe, upgrade over the existing package without changing the signing identity.
+- Launch and confirm it starts at cbcaiug.github.io, then follow the Admin-configured destination.
+- Expected: original package/signature, Pages start URL, same-tab routing and any trusted-origin limitation are understood.
+- Record: PASS/FAIL, Android/device version, package/signature result and observations.
+
+### 8. Desktop and mobile workflow
+- Test representative desktop and mobile workflows with a normal and slow connection.
+- Use browser back/forward, public links, assistant launch and sign-in.
+- Expected: navigation is understandable, cache/failure states are usable and no old Vercel or forced redirect behavior appears.
+- Record: PASS/FAIL, network/device context and any defects.

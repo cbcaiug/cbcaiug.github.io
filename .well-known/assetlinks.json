@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cbcaiug.app",
+      "sha256_cert_fingerprints": [
+        "30:0C:A2:2B:42:68:B4:FE:71:AB:E6:A7:61:BD:A1:67:C3:17:05:AA:E0:5B:D8:1C:5E:91:7A:70:15:63:DF:D7"
+      ]
+    }
+  }
+]
