@@ -1,0 +1,12 @@
+{
+    "version": "REL_202612182350",
+    "buildDate": "2026-12-18",
+    "notes": "Automated production build",
+    "android": {
+        "versionCode": 1,
+        "versionName": "1.0",
+        "apkUrl": "https://github.com/cbcaiug/cbcaiug.github.io/releases/latest/download/cbc-ai-tool.apk",
+        "releaseNotes": "Initial Android release",
+        "mandatory": false
+    }
+}
