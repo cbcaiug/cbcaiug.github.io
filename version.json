@@ -1,12 +1,12 @@
 {
-    "version": "REL_202612182350",
-    "buildDate": "2026-12-18",
-    "notes": "Automated production build",
-    "android": {
-        "versionCode": 1,
-        "versionName": "1.0",
-        "apkUrl": "https://github.com/cbcaiug/cbcaiug.github.io/releases/latest/download/cbc-ai-tool.apk",
-        "releaseNotes": "Initial Android release",
-        "mandatory": false
-    }
+  "version": "REL_202612221015",
+  "buildDate": "2026-12-22",
+  "notes": "Automated production build",
+  "android": {
+    "versionCode": 2,
+    "versionName": "1.0.1",
+    "apkUrl": "https://github.com/cbcaiug/cbcaiug.github.io/releases/latest/download/cbc-ai-tool.apk",
+    "releaseNotes": "Android Save As downloads for DOCX, PDF, and WAV audio; clearer download progress and completion feedback; improved country-specific assistant empty states; podcast audio retained in chat history. Some generated podcast script text may still appear truncated in Studio.",
+    "mandatory": false
+  }
 }
