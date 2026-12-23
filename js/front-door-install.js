@@ -57,7 +57,7 @@
       case 'firefox-android':
         return 'Open the Firefox <strong>three-dot menu</strong>, then choose <strong>Add to Home screen</strong>. Confirm the shortcut name and tap <strong>Add</strong>.';
       case 'chromium':
-        return 'Use <strong>Install</strong> if it is enabled. Chrome will show the native Add to Home Screen prompt.';
+        return 'Open the browser menu and choose <strong>Install</strong> or <strong>Add to Home Screen</strong>.';
       default:
         return 'Use your browser menu and look for <strong>Install</strong>, <strong>Add to Home Screen</strong>, or <strong>Create Shortcut</strong>.';
     }
@@ -88,10 +88,13 @@
           </span>
           <span class="fd-install-android-cta">Get app <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
         </a>
-        <div class="fd-install-instructions">${instructions()}</div>
+        <button type="button" class="fd-install-shortcut" data-fd-install-action>
+          <span><strong>Install shortcut</strong><small>Add this site to your home screen</small></span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        <div class="fd-install-instructions" hidden>${instructions()}</div>
         <div class="fd-install-actions">
           <button type="button" class="fd-btn fd-btn-secondary" data-fd-install-dismiss>Not now</button>
-          <button type="button" class="fd-btn fd-btn-primary" data-fd-install-action>${promptEvent ? 'Install' : 'Show Me How'}</button>
         </div>
       </div>`;
     document.body.appendChild(modal);
@@ -121,10 +124,13 @@
 
   function showInstructionsInModal() {
     if (!modal) return;
+    const shortcut = modal.querySelector('.fd-install-shortcut');
+    if (shortcut) shortcut.hidden = true;
     const instructionsNode = modal.querySelector('.fd-install-instructions');
     const actions = modal.querySelector('.fd-install-actions');
     if (instructionsNode) {
       instructionsNode.innerHTML = instructions();
+      instructionsNode.hidden = false;
       instructionsNode.setAttribute('aria-live', 'polite');
     }
     if (actions) {
@@ -139,30 +145,19 @@
 
   function restoreModal() {
     if (!modal) return;
+    const shortcut = modal.querySelector('.fd-install-shortcut');
+    if (shortcut) shortcut.hidden = false;
     const instructionsNode = modal.querySelector('.fd-install-instructions');
     const actions = modal.querySelector('.fd-install-actions');
-    if (instructionsNode) instructionsNode.innerHTML = instructions();
+    if (instructionsNode) {
+      instructionsNode.innerHTML = instructions();
+      instructionsNode.hidden = true;
+    }
     if (actions) {
       actions.innerHTML = `
-        <button type="button" class="fd-btn fd-btn-secondary" data-fd-install-dismiss>Not now</button>
-        <button type="button" class="fd-btn fd-btn-primary" data-fd-install-action>${promptEvent ? 'Install' : 'Show Me How'}</button>`;
+        <button type="button" class="fd-btn fd-btn-secondary" data-fd-install-dismiss>Not now</button>`;
       actions.querySelector('[data-fd-install-dismiss]').addEventListener('click', () => dismiss());
-      actions.querySelector('[data-fd-install-action]').addEventListener('click', async () => {
-        if (promptEvent) {
-          try {
-            await promptEvent.prompt();
-            const choice = await promptEvent.userChoice;
-            if (choice.outcome === 'accepted') markInstalled();
-            else markDismissed();
-          } catch (_) {
-            markDismissed();
-          }
-          dismiss(false);
-        } else {
-          showInstructionsInModal();
-        }
-      });
-      actions.querySelector('[data-fd-install-action]').focus();
+      actions.querySelector('[data-fd-install-dismiss]').focus();
     }
   }
 
