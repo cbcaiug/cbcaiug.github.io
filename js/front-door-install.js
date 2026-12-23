@@ -79,23 +79,8 @@
         </div>
         <a class="fd-install-android" data-fd-android-download href="https://cbc-ai-tool.en.uptodown.com/android" target="_blank" rel="noopener noreferrer" aria-label="Get the Android app from Uptodown">
           <span class="fd-install-android-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                <path d="M9.5 7.5 7.3 4M22.5 7.5 24.7 4"/>
-              </g>
-              <g fill="currentColor">
-                <path d="M8 14a8 8 0 0 1 16 0v1H8z"/>
-                <rect x="7" y="15" width="18" height="9" rx="2"/>
-                <rect x="3.5" y="15.5" width="2.5" height="7" rx="1.25"/>
-                <rect x="26" y="15.5" width="2.5" height="7" rx="1.25"/>
-                <rect x="10" y="23" width="4" height="7" rx="2"/>
-                <rect x="18" y="23" width="4" height="7" rx="2"/>
-              </g>
-              <g fill="#ffffff">
-                <circle cx="12" cy="11" r="1"/>
-                <circle cx="20" cy="11" r="1"/>
-              </g>
-            </svg>
+            <img src="/android-install-icon.png" width="32" height="32" alt="">
+
           </span>
           <span class="fd-install-android-copy">
             <strong>Android app</strong>

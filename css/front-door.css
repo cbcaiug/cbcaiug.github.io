@@ -148,10 +148,10 @@ button, input { font: inherit; }
 .fd-install-android:hover { border-color: #3ddc84; background: #e5f8eb; transform: translateY(-1px); }
 .fd-install-android:focus-visible { outline: 3px solid color-mix(in srgb, #3ddc84 40%, transparent); outline-offset: 2px; }
 .fd-install-android-icon {
-  width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center;
+  width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center;
   border-radius: 11px; background: #d9f4e2; color: #24a653;
 }
-.fd-install-android-icon svg { display: block; width: 26px; height: 26px; }
+.fd-install-android-icon img { display: block; width: 32px; height: 32px; object-fit: contain; }
 .fd-install-android-copy { display: grid; gap: 2px; min-width: 0; }
 .fd-install-android-copy strong { color: inherit; font-size: 14px; }
 .fd-install-android-copy small { color: #52725d; font-size: 12px; }
@@ -206,5 +206,6 @@ button, input { font: inherit; }
 @media (max-width: 380px) {
   .fd-install-android { gap: 8px; padding: 10px; }
   .fd-install-android-icon { width: 36px; height: 36px; flex-basis: 36px; }
+  .fd-install-android-icon img { width: 28px; height: 28px; }
   .fd-install-android-cta { gap: 4px; font-size: 11px; }
 }
