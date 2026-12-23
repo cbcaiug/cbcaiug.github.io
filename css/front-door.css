@@ -139,6 +139,31 @@ button, input { font: inherit; }
 .fd-install-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .fd-install-brand > div { min-width: 0; }
 .fd-install-brand img { width: 54px; height: 54px; border-radius: 13px; }
+.fd-install-android {
+  display: flex; align-items: center; gap: 12px; margin: 16px 0;
+  min-width: 0; padding: 12px; border: 1px solid #b9e7c8; border-radius: 12px;
+  background: #effaf2; color: #176b36; text-decoration: none;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+.fd-install-android:hover { border-color: #3ddc84; background: #e5f8eb; transform: translateY(-1px); }
+.fd-install-android:focus-visible { outline: 3px solid color-mix(in srgb, #3ddc84 40%, transparent); outline-offset: 2px; }
+.fd-install-android-icon {
+  width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center;
+  border-radius: 11px; background: #d9f4e2; color: #24a653;
+}
+.fd-install-android-icon svg { display: block; width: 26px; height: 26px; }
+.fd-install-android-copy { display: grid; gap: 2px; min-width: 0; }
+.fd-install-android-copy strong { color: inherit; font-size: 14px; }
+.fd-install-android-copy small { color: #52725d; font-size: 12px; }
+.fd-install-android-cta {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+  white-space: nowrap; color: #176b36; font-size: 12px; font-weight: 800;
+}
+:root[data-theme="dark"] .fd-install-android { border-color: #285c3c; background: #172d20; color: #a5e9ba; }
+:root[data-theme="dark"] .fd-install-android:hover { border-color: #3ddc84; background: #1c3a28; }
+:root[data-theme="dark"] .fd-install-android-icon { background: #214a30; color: #61df91; }
+:root[data-theme="dark"] .fd-install-android-copy small { color: #a0bba8; }
+:root[data-theme="dark"] .fd-install-android-cta { color: #a5e9ba; }
 .fd-install-dialog h2 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .fd-install-dialog p { color: var(--fd-text-secondary); line-height: 1.55; overflow-wrap: anywhere; }
 .fd-install-instructions { margin: 14px 0; border: 1px solid var(--fd-border); border-radius: 12px; background: var(--fd-surface-subtle); padding: 12px 14px; color: var(--fd-text-secondary); font-size: 13px; }
@@ -175,4 +200,11 @@ button, input { font: inherit; }
   .fd-nav.is-open .fd-icon-btn { width: auto; min-width: 0; height: auto; min-height: 38px; gap: 10px; justify-content: flex-start; padding: 8px !important; border: 0 !important; background: transparent !important; box-shadow: none; }
   .fd-nav.is-open .fd-nav-control-label { display: inline; }
   .fd-nav.is-open .fd-btn { width: fit-content; align-self: flex-start; }
+}
+
+
+@media (max-width: 380px) {
+  .fd-install-android { gap: 8px; padding: 10px; }
+  .fd-install-android-icon { width: 36px; height: 36px; flex-basis: 36px; }
+  .fd-install-android-cta { gap: 4px; font-size: 11px; }
 }

@@ -137,6 +137,20 @@ test('projects and homepage share public header navigation', () => {
   assert.equal(projects.includes('/admin.html') || projects.includes('admin.html'), true);
 });
 
+test('install invitation offers the Android app alongside the PWA shortcut', () => {
+  const install = fs.readFileSync(path.join(__dirname, '..', 'js', 'front-door-install.js'), 'utf8');
+  const styles = fs.readFileSync(path.join(__dirname, '..', 'css', 'front-door.css'), 'utf8');
+  assert.match(install, /https:\/\/cbc-ai-tool\.en\.uptodown\.com\/android/);
+  assert.match(install, /data-fd-android-download/);
+  assert.match(install, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(install, /<svg viewBox="0 0 32 32"/);
+  assert.match(install, /Install The CBC AI Tool/);
+  assert.match(install, /cbc_install_invitation_dismissed_v2/);
+  assert.match(install, /button\.addEventListener\('click', \(\) => openModal\(true\)\)/);
+  assert.match(styles, /\.fd-install-android/);
+  assert.match(styles, /#3ddc84/i);
+});
+
 test('loader, resource icons and install invitation are present', () => {
   const root = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const catalogue = fs.readFileSync(path.join(__dirname, '..', 'js', 'assistant-catalogue.js'), 'utf8');
