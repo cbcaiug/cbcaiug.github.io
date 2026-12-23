@@ -7,6 +7,7 @@
   const button = document.getElementById('installShortcut');
   let promptEvent = null;
   let modal = null;
+  let androidAppUrl = 'https://cbc-ai-tool.en.uptodown.com/android';
 
   function isStandalone() {
     return window.matchMedia('(display-mode: standalone)').matches ||
@@ -77,14 +78,14 @@
             <p id="fd-install-description">Add a home-screen shortcut or get the Android app.</p>
           </div>
         </div>
-        <a class="fd-install-android" data-fd-android-download href="https://cbc-ai-tool.en.uptodown.com/android" target="_blank" rel="noopener noreferrer" aria-label="Get the Android app from Uptodown">
+        <a class="fd-install-android" data-fd-android-download href="${androidAppUrl}" target="_blank" rel="noopener noreferrer" aria-label="Get the Android app">
           <span class="fd-install-android-icon" aria-hidden="true">
             <img src="/android-install-icon.png" width="32" height="32" alt="">
 
           </span>
           <span class="fd-install-android-copy">
             <strong>Android app</strong>
-            <small>Get it from Uptodown</small>
+            <small>Download for Android</small>
           </span>
           <span class="fd-install-android-cta">Get app <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
         </a>
@@ -181,6 +182,20 @@
     event.preventDefault();
     promptEvent = event;
   });
+
+  fetch('https://firestore.googleapis.com/v1/projects/cbcaiug-auth/databases/(default)/documents/settings/app_links', { headers: { Accept: 'application/json' } })
+    .then((response) => response.ok ? response.json() : null)
+    .then((doc) => {
+      const raw = doc && doc.fields && doc.fields.configJson && doc.fields.configJson.stringValue;
+      if (!raw) return;
+      const config = JSON.parse(raw);
+      const candidate = new URL(config.androidAppUrl || '');
+      if (candidate.protocol !== 'https:' || candidate.username || candidate.password) return;
+      androidAppUrl = candidate.href;
+      const link = document.querySelector('[data-fd-android-download]');
+      if (link) link.href = androidAppUrl;
+    })
+    .catch(() => {});
 
   window.addEventListener('appinstalled', () => {
     markInstalled();

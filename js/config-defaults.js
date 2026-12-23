@@ -15,6 +15,7 @@ window.CBC_DEFAULT_CONFIG = {
   appLaunch: {
     destination: "https://cbcaiug.web.app/"
   },
+  androidAppUrl: "https://cbc-ai-tool.en.uptodown.com/android",
   announcement: {
     enabled: false,
     badge: "New",

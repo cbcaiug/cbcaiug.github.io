@@ -572,6 +572,14 @@
     const validateBtn = document.getElementById('validateApplicationDestination');
     const status = document.getElementById('applicationDestinationStatus');
     if (input) input.value = configState.appLaunch.destination || 'https://cbcaiug.web.app/';
+    const androidInput = document.getElementById('androidAppUrl');
+    if (androidInput) androidInput.value = configState.androidAppUrl || '';
+    if (androidInput) {
+      androidInput.oninput = (e) => {
+        configState.androidAppUrl = e.target.value.trim();
+        updateSyncStatus('Unsaved changes');
+      };
+    }
     if (input) {
       input.oninput = (e) => {
         configState.appLaunch.destination = e.target.value;
