@@ -159,30 +159,17 @@
     return merged;
   }
 
-  // Render Announcement Bar
+  // Render Announcement (uses clean page-load modal instead of top header bar)
   function renderAnnouncement(announcement) {
     const bar = document.getElementById('announcementBar');
-    if (!bar) return;
-
-    if (!announcement || !announcement.enabled || !announcement.text) {
+    if (bar) {
       bar.style.display = 'none';
-      return;
+      bar.innerHTML = '';
     }
 
-    bar.style.display = 'block';
-    bar.innerHTML = `
-      <div class="container">
-        <div class="announcement-inner">
-          <span class="announcement-badge">${escapeHtml(announcement.badge || 'Update')}</span>
-          <span class="announcement-text">${escapeHtml(announcement.text)}</span>
-          ${announcement.url ? `
-            <a href="${escapeHtml(announcement.url)}" class="announcement-link">
-              Learn More ${ICONS.arrowRight}
-            </a>
-          ` : ''}
-        </div>
-      </div>
-    `;
+    if (window.CBCAnnouncementModal && typeof window.CBCAnnouncementModal.show === 'function') {
+      window.CBCAnnouncementModal.show(announcement);
+    }
   }
 
   // Render Filter Chips
