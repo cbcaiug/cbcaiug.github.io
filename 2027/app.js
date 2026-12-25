@@ -11,6 +11,7 @@
     ribbon: document.getElementById('holidayRibbon'),
     year: document.getElementById('holidayYear'),
     artwork: document.getElementById('holidayArtwork'),
+    animatedArt: document.getElementById('animatedArtWrap'),
     emojis: document.getElementById('holidayEmojis'),
     senderDisplay: document.getElementById('senderNameDisplay'),
     signatureName: document.getElementById('signatureName'),
@@ -67,6 +68,49 @@
     if (config.theme.accent) rootStyle.setProperty('--festive-gold', config.theme.accent);
   }
 
+  var CHRISTMAS_TREE_SVG = [
+    '<svg class="xmas-tree-svg" viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Christmas tree">',
+    '  <defs>',
+    '    <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">',
+    '      <stop offset="0%" stop-color="#197254"/>',
+    '      <stop offset="100%" stop-color="#0b3d2c"/>',
+    '    </linearGradient>',
+    '    <linearGradient id="pineLight" x1="0" y1="0" x2="1" y2="1">',
+    '      <stop offset="0%" stop-color="#22916a"/>',
+    '      <stop offset="100%" stop-color="#0f513b"/>',
+    '    </linearGradient>',
+    '  </defs>',
+    '  <!-- Floating sparkles -->',
+    '  <path class="tree-sparkle sp-1" d="M24 58 l2.5 6.5 l6.5 2.5 l-6.5 2.5 l-2.5 6.5 l-2.5 -6.5 l-6.5 -2.5 l6.5 -2.5 z" fill="#f5c451"/>',
+    '  <path class="tree-sparkle sp-2" d="M136 44 l2 5.5 l5.5 2 l-5.5 2 l-2 5.5 l-2 -5.5 l-5.5 -2 l5.5 -2 z" fill="#f5c451"/>',
+    '  <path class="tree-sparkle sp-3" d="M140 112 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#f26476"/>',
+    '  <!-- Trunk -->',
+    '  <rect x="69" y="138" width="22" height="22" rx="4" fill="#7c4a21"/>',
+    '  <!-- Pine tiers -->',
+    '  <polygon points="80,82 20,142 140,142" fill="url(#pineDark)"/>',
+    '  <polygon points="80,54 32,108 128,108" fill="url(#pineLight)"/>',
+    '  <polygon points="80,30 44,74 116,74" fill="url(#pineDark)"/>',
+    '  <!-- Garland ribbons -->',
+    '  <path d="M56 64 Q80 76 104 64" fill="none" stroke="#f5c451" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>',
+    '  <path d="M44 96 Q80 112 116 96" fill="none" stroke="#f5c451" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>',
+    '  <path d="M32 130 Q80 148 128 130" fill="none" stroke="#f5c451" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>',
+    '  <!-- Twinkling ornaments / lights -->',
+    '  <circle class="tree-light" cx="68" cy="60" r="4" fill="#f26476"/>',
+    '  <circle class="tree-light delay-1" cx="94" cy="63" r="3.6" fill="#ffd166"/>',
+    '  <circle class="tree-light delay-2" cx="58" cy="92" r="4.2" fill="#ffd166"/>',
+    '  <circle class="tree-light delay-3" cx="80" cy="96" r="4.2" fill="#f26476"/>',
+    '  <circle class="tree-light delay-1" cx="104" cy="90" r="3.8" fill="#5ce1e6"/>',
+    '  <circle class="tree-light delay-2" cx="46" cy="126" r="4.4" fill="#f26476"/>',
+    '  <circle class="tree-light" cx="72" cy="130" r="4.2" fill="#5ce1e6"/>',
+    '  <circle class="tree-light delay-3" cx="98" cy="128" r="4.4" fill="#ffd166"/>',
+    '  <circle class="tree-light delay-1" cx="118" cy="124" r="3.8" fill="#f26476"/>',
+    '  <!-- Top star -->',
+    '  <g class="tree-star">',
+    '    <path d="M80 7 l4.2 9.2 l10 1.2 l-7.4 6.8 l1.9 9.8 l-8.7 -4.9 l-8.7 4.9 l1.9 -9.8 l-7.4 -6.8 l10 -1.2 z" fill="#f5c451" stroke="#fff3c4" stroke-width="1"/>',
+    '  </g>',
+    '</svg>'
+  ].join('\n');
+
   // Populate static config labels & optional transparent SVG/PNG artwork
   if (els.ribbon) els.ribbon.textContent = config.ribbon;
   if (els.year) els.year.textContent = config.year;
@@ -74,6 +118,11 @@
     els.artwork.src = config.artworkUrl;
     els.artwork.alt = config.artworkAlt || '';
     els.artwork.hidden = false;
+    if (els.animatedArt) els.animatedArt.hidden = true;
+    if (els.emojis) els.emojis.hidden = true;
+  } else if (config.animatedArt === 'christmas-tree' && els.animatedArt) {
+    els.animatedArt.innerHTML = CHRISTMAS_TREE_SVG;
+    els.animatedArt.hidden = false;
     if (els.emojis) els.emojis.hidden = true;
   } else if (els.emojis) {
     els.emojis.textContent = config.emojis;
@@ -189,10 +238,10 @@
     }
   }
 
-  // Initial card render
+  // Initial card render — keep "Your name" and note inputs EMPTY for the recipient
   renderCard(urlFrom, urlPreset, urlNote);
-  if (urlFrom) els.senderInput.value = urlFrom;
-  if (urlNote) els.customNoteInput.value = urlNote;
+  els.senderInput.value = '';
+  els.customNoteInput.value = '';
   renderPresetButtons();
   updateCountersAndUrl();
 
@@ -292,19 +341,21 @@
     if (!ctx || prefersReducedMotion) return;
     var colors = config.particleColors || ['#f7c948', '#e63946', '#2a9d8f', '#c8762a'];
     var originX = width * 0.5;
-    var originY = Math.min(260, height * 0.32);
-    for (var i = 0; i < 42; i += 1) {
+    var originY = Math.min(280, height * 0.34);
+    for (var i = 0; i < 68; i += 1) {
       var angle = Math.random() * Math.PI * 2;
-      var speed = 2.5 + Math.random() * 5.5;
+      var speed = 3 + Math.random() * 8.5;
       bursts.push({
         x: originX,
         y: originY,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.2,
-        size: 4 + Math.random() * 5,
+        vy: Math.sin(angle) * speed - 3.5,
+        size: 6 + Math.random() * 7,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.25,
         color: colors[i % colors.length],
-        life: 65 + Math.random() * 30,
-        maxLife: 95
+        life: 75 + Math.random() * 40,
+        maxLife: 115
       });
     }
     if (!rafId) loop();
@@ -316,7 +367,7 @@
 
     if (effectsEnabled) {
       var isDark = document.documentElement.dataset.theme === 'dark';
-      ctx.fillStyle = isDark ? '#ffffff' : '#c99b2e';
+      ctx.fillStyle = isDark ? '#ffffff' : '#d49b27';
       for (var i = 0; i < ambient.length; i += 1) {
         var p = ambient[i];
         p.y += p.vy;
@@ -327,9 +378,9 @@
         }
         if (p.x > width + 10) p.x = -10;
         if (p.x < -10) p.x = width + 10;
-        ctx.globalAlpha = isDark ? p.alpha : p.alpha * 0.45;
+        ctx.globalAlpha = isDark ? Math.min(0.9, p.alpha + 0.2) : Math.min(0.65, p.alpha * 0.75);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r + 0.5, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -338,15 +389,20 @@
       var b = bursts[j];
       b.x += b.vx;
       b.y += b.vy;
-      b.vy += 0.14;
+      b.vy += 0.16;
+      b.rot += b.vrot;
       b.life -= 1;
       if (b.life <= 0) {
         bursts.splice(j, 1);
         continue;
       }
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.rot);
       ctx.globalAlpha = Math.max(0, b.life / b.maxLife);
       ctx.fillStyle = b.color;
-      ctx.fillRect(b.x, b.y, b.size, b.size * 0.7);
+      ctx.fillRect(-b.size / 2, -b.size * 0.35, b.size, b.size * 0.7);
+      ctx.restore();
     }
 
     ctx.globalAlpha = 1;

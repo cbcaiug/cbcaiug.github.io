@@ -18,9 +18,11 @@ window.HOLIDAY_CONFIG = {
   ribbon: 'Merry Christmas & Happy New Year',
   year: '2027',
   // Set to a transparent PNG/SVG path (e.g. '/2027/artwork.png' or '/2027/easter.svg')
-  // to display custom artwork above the headline instead of the emoji row.
+  // to display custom artwork above the headline instead of the animated tree / emoji row.
   artworkUrl: '',
   artworkAlt: '',
+  // Built-in animated inline SVG art when artworkUrl is empty: 'christmas-tree' | 'none'
+  animatedArt: 'christmas-tree',
   emojis: '🎄 ✨ 🥂',
   theme: {
     primary: '#0f4c3a',

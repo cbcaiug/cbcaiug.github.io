@@ -74,7 +74,7 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 40;
 }
 
 .sr-only {
@@ -93,7 +93,7 @@ body {
 .card-topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -217,6 +217,65 @@ body {
   margin: 6px auto 16px;
   object-fit: contain;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
+}
+
+.animated-art-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4px auto 14px;
+}
+
+.xmas-tree-svg {
+  width: 148px;
+  height: 156px;
+  overflow: visible;
+  filter: drop-shadow(0 10px 18px rgba(15, 76, 58, 0.22));
+}
+
+.tree-star {
+  transform-origin: 80px 22px;
+  animation: starPulse 2.2s ease-in-out infinite;
+}
+
+.tree-light {
+  animation: lightTwinkle 1.6s ease-in-out infinite;
+}
+
+.tree-light.delay-1 { animation-delay: 0.4s; }
+.tree-light.delay-2 { animation-delay: 0.8s; }
+.tree-light.delay-3 { animation-delay: 1.2s; }
+
+.tree-sparkle {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: sparkleFloat 2.8s ease-in-out infinite;
+}
+
+.tree-sparkle.sp-2 { animation-delay: 0.9s; }
+.tree-sparkle.sp-3 { animation-delay: 1.7s; }
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(245, 196, 81, 0.55)); }
+  50% { transform: scale(1.14); filter: drop-shadow(0 0 12px rgba(245, 196, 81, 0.95)); }
+}
+
+@keyframes lightTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-star,
+  .tree-light,
+  .tree-sparkle {
+    animation: none;
+  }
 }
 
 .card-emoji-row {
@@ -573,7 +632,7 @@ textarea:focus {
   left: 50%;
   bottom: 22px;
   transform: translateX(-50%);
-  z-index: 50;
+  z-index: 60;
   background: #1c242b;
   color: #ffffff;
   padding: 10px 18px;
