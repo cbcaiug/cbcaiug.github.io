@@ -831,7 +831,23 @@
 
         <div class="form-group">
           <label class="form-label" for="announcementText">Message Text</label>
-          <textarea id="announcementText" class="form-textarea" placeholder="Enter message to display at top of the page..."></textarea>
+          <textarea id="announcementText" class="form-textarea" placeholder="Enter message to display in announcement modal..."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border, #2a3441);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+            <label class="form-label" for="announcementHolidayTemplate" style="margin-bottom:0;">Active Holiday Card Template (<code>/2027/</code>)</label>
+            <a href="/2027/" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; font-weight:700; color:#10b981; text-decoration:none;">Preview Card &#8599;</a>
+          </div>
+          <select id="announcementHolidayTemplate" class="form-input">
+            <option value="christmas-new-year-2027">Christmas &amp; New Year 2027 (Animated Tree)</option>
+            <option value="new-year-2027">Happy New Year 2027 (Fireworks)</option>
+            <option value="liberation-day-uganda">Liberation Day &middot; Uganda (26 Jan)</option>
+            <option value="valentines-day">Valentine&rsquo;s Day (14 Feb)</option>
+          </select>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
+            Visitors only see the template selected here. Save Locally to test, or Publish to Cloud to switch it for everyone.
+          </p>
         </div>
       </div>
     </section>

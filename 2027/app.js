@@ -111,23 +111,149 @@
     '</svg>'
   ].join('\n');
 
-  // Populate static config labels & optional transparent SVG/PNG artwork
-  if (els.ribbon) els.ribbon.textContent = config.ribbon;
-  if (els.year) els.year.textContent = config.year;
-  if (config.artworkUrl && els.artwork) {
-    els.artwork.src = config.artworkUrl;
-    els.artwork.alt = config.artworkAlt || '';
-    els.artwork.hidden = false;
-    if (els.animatedArt) els.animatedArt.hidden = true;
-    if (els.emojis) els.emojis.hidden = true;
-  } else if (config.animatedArt === 'christmas-tree' && els.animatedArt) {
-    els.animatedArt.innerHTML = CHRISTMAS_TREE_SVG;
-    els.animatedArt.hidden = false;
-    if (els.emojis) els.emojis.hidden = true;
-  } else if (els.emojis) {
-    els.emojis.textContent = config.emojis;
+  var ANIMATED_ART_SVGS = {
+    'christmas-tree': CHRISTMAS_TREE_SVG,
+    'fireworks': [
+      '<svg class="fireworks-svg" viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated fireworks">',
+      '  <g class="fw-burst" transform="translate(80,68)">',
+      '    <line x1="0" y1="-12" x2="0" y2="-40" stroke="#f5c451" stroke-width="4" stroke-linecap="round"/>',
+      '    <line x1="0" y1="12" x2="0" y2="40" stroke="#f5c451" stroke-width="4" stroke-linecap="round"/>',
+      '    <line x1="-12" y1="0" x2="-40" y2="0" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>',
+      '    <line x1="12" y1="0" x2="40" y2="0" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>',
+      '    <line x1="-9" y1="-9" x2="-28" y2="-28" stroke="#2ca57d" stroke-width="3.5" stroke-linecap="round"/>',
+      '    <line x1="9" y1="-9" x2="28" y2="-28" stroke="#2ca57d" stroke-width="3.5" stroke-linecap="round"/>',
+      '    <line x1="-9" y1="9" x2="-28" y2="28" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>',
+      '    <line x1="9" y1="9" x2="28" y2="28" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>',
+      '    <circle class="fw-core" cx="0" cy="0" r="6" fill="#ffd166"/>',
+      '  </g>',
+      '  <g class="fw-burst fw-2" transform="translate(32,42)">',
+      '    <line x1="0" y1="-6" x2="0" y2="-20" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>',
+      '    <line x1="0" y1="6" x2="0" y2="20" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>',
+      '    <line x1="-6" y1="0" x2="-20" y2="0" stroke="#f5c451" stroke-width="3" stroke-linecap="round"/>',
+      '    <line x1="6" y1="0" x2="20" y2="0" stroke="#f5c451" stroke-width="3" stroke-linecap="round"/>',
+      '  </g>',
+      '  <g class="fw-burst fw-3" transform="translate(128,48)">',
+      '    <line x1="0" y1="-6" x2="0" y2="-18" stroke="#5ce1e6" stroke-width="3" stroke-linecap="round"/>',
+      '    <line x1="0" y1="6" x2="0" y2="18" stroke="#5ce1e6" stroke-width="3" stroke-linecap="round"/>',
+      '    <line x1="-6" y1="0" x2="-18" y2="0" stroke="#f5c451" stroke-width="3" stroke-linecap="round"/>',
+      '    <line x1="6" y1="0" x2="18" y2="0" stroke="#f5c451" stroke-width="3" stroke-linecap="round"/>',
+      '  </g>',
+      '</svg>'
+    ].join('\n'),
+    'uganda-ribbon': [
+      '<svg class="uganda-svg" viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Uganda colors ribbon">',
+      '  <path class="tree-sparkle sp-1" d="M26 36 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z" fill="#eab308"/>',
+      '  <path class="tree-sparkle sp-2" d="M136 30 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#eab308"/>',
+      '  <g class="ug-wave">',
+      '    <rect x="26" y="42" width="108" height="12" rx="4" fill="#111827"/>',
+      '    <rect x="26" y="54" width="108" height="12" fill="#eab308"/>',
+      '    <rect x="26" y="66" width="108" height="12" fill="#dc2626"/>',
+      '    <rect x="26" y="78" width="108" height="12" fill="#111827"/>',
+      '    <rect x="26" y="90" width="108" height="12" fill="#eab308"/>',
+      '    <rect x="26" y="102" width="108" height="12" rx="4" fill="#dc2626"/>',
+      '    <circle cx="80" cy="78" r="21" fill="#ffffff" stroke="#111827" stroke-width="2"/>',
+      '    <path d="M77 65 c4 0 7 3 6 7 l-3 6 l6 8 h-5 l-3 -5 l-2 5 h-4 l2 -9 l-4 -4 l3 -8 z" fill="#111827"/>',
+      '    <circle cx="79" cy="68" r="2" fill="#dc2626"/>',
+      '  </g>',
+      '</svg>'
+    ].join('\n'),
+    'hearts': [
+      '<svg class="hearts-svg" viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Valentine hearts">',
+      '  <path class="val-heart-float" d="M30 48 c-4 -8 -16 -6 -16 4 c0 9 16 17 16 17 s16 -8 16 -17 c0 -10 -12 -12 -16 -4 z" fill="#f472b6"/>',
+      '  <path class="val-heart-float hf-2" d="M132 42 c-3 -6 -13 -5 -13 3 c0 7 13 14 13 14 s13 -7 13 -14 c0 -8 -10 -9 -13 -3 z" fill="#fb7185"/>',
+      '  <path class="val-heart-float hf-3" d="M126 106 c-2.5 -5 -10 -4 -10 2.5 c0 6 10 11 10 11 s10 -5 10 -11 c0 -6.5 -7.5 -7.5 -10 -2.5 z" fill="#f5c451"/>',
+      '  <path class="val-heart-main" d="M80 124 C80 124 30 94 30 58 C30 38 46 26 62 26 C72 26 78 32 80 39 C82 32 88 26 98 26 C114 26 130 38 130 58 C130 94 80 124 80 124 Z" fill="#e11d48"/>',
+      '  <path d="M49 52 C49 43 56 37 64 37" fill="none" stroke="#ffd1dc" stroke-width="5" stroke-linecap="round" opacity="0.65"/>',
+      '</svg>'
+    ].join('\n')
+  };
+
+  // Apply configurable holiday theme palette, labels, and artwork
+  function applyHolidayThemeAndHeader(cfg) {
+    if (cfg.theme && typeof cfg.theme === 'object') {
+      var rootStyle = document.documentElement.style;
+      if (cfg.theme.primary) rootStyle.setProperty('--festive-green', cfg.theme.primary);
+      if (cfg.theme.secondary) rootStyle.setProperty('--festive-red', cfg.theme.secondary);
+      if (cfg.theme.accent) rootStyle.setProperty('--festive-gold', cfg.theme.accent);
+    }
+
+    if (els.ribbon) els.ribbon.textContent = cfg.ribbon;
+    if (els.year) els.year.textContent = cfg.year;
+    if (cfg.artworkUrl && els.artwork) {
+      els.artwork.src = cfg.artworkUrl;
+      els.artwork.alt = cfg.artworkAlt || '';
+      els.artwork.hidden = false;
+      if (els.animatedArt) els.animatedArt.hidden = true;
+      if (els.emojis) els.emojis.hidden = true;
+    } else if (cfg.animatedArt && ANIMATED_ART_SVGS[cfg.animatedArt] && els.animatedArt) {
+      els.animatedArt.innerHTML = ANIMATED_ART_SVGS[cfg.animatedArt];
+      els.animatedArt.hidden = false;
+      if (els.artwork) els.artwork.hidden = true;
+      if (els.emojis) els.emojis.hidden = true;
+    } else if (els.emojis) {
+      els.emojis.textContent = cfg.emojis;
+      els.emojis.hidden = false;
+      if (els.artwork) els.artwork.hidden = true;
+      if (els.animatedArt) els.animatedArt.hidden = true;
+    }
+    if (els.footerYear) els.footerYear.textContent = String(new Date().getFullYear());
   }
-  if (els.footerYear) els.footerYear.textContent = String(new Date().getFullYear());
+
+  applyHolidayThemeAndHeader(config);
+
+  // Sync admin-selected holidayTemplate from Firestore (uses the same 2-min cache; 0 extra reads when fresh)
+  (function syncRemoteHolidayTemplate() {
+    var STORAGE_KEY = 'cbc_ecosystem_config';
+    var CACHE_TIME_KEY = 'cbc_config_fetch_time';
+    var CACHE_TTL_MS = 2 * 60 * 1000;
+    var APP_LINKS_URL = 'https://firestore.googleapis.com/v1/projects/cbcaiug-auth/databases/(default)/documents/settings/app_links';
+
+    try {
+      var lastFetch = localStorage.getItem(CACHE_TIME_KEY);
+      if (lastFetch && (Date.now() - parseInt(lastFetch, 10)) < CACHE_TTL_MS) return;
+    } catch (_) {}
+
+    if (!window.fetch || !window.HOLIDAY_TEMPLATES) return;
+
+    fetch(APP_LINKS_URL, { headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (doc) {
+        if (!doc || !doc.fields) return;
+        var ann = null;
+        if (doc.fields.announcementJson && doc.fields.announcementJson.stringValue) {
+          try { ann = JSON.parse(doc.fields.announcementJson.stringValue); } catch (_) {}
+        } else if (doc.fields.configJson && doc.fields.configJson.stringValue) {
+          try {
+            var fullCfg = JSON.parse(doc.fields.configJson.stringValue);
+            ann = fullCfg && fullCfg.announcement ? fullCfg.announcement : null;
+          } catch (_) {}
+        }
+        if (!ann) return;
+
+        try {
+          var existing = {};
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) existing = JSON.parse(raw) || {};
+          existing.announcement = ann;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+          localStorage.setItem(CACHE_TIME_KEY, String(Date.now()));
+        } catch (_) {}
+
+        var remoteId = ann.holidayTemplate;
+        if (remoteId && window.HOLIDAY_TEMPLATES[remoteId] && remoteId !== config.id) {
+          config = window.HOLIDAY_TEMPLATES[remoteId];
+          window.ACTIVE_HOLIDAY = remoteId;
+          window.HOLIDAY_CONFIG = config;
+          var nextPreset = findPreset(params.get('m'));
+          state.selectedPresetId = nextPreset.id;
+          applyHolidayThemeAndHeader(config);
+          renderCard(urlFrom, nextPreset, urlNote);
+          renderPresetButtons();
+          updateCountersAndUrl();
+        }
+      })
+      .catch(function () {});
+  })();
 
   // Render displayed greeting card using textContent only (XSS-safe)
   function renderCard(fromName, preset, customNote) {

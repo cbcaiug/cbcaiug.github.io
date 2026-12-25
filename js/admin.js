@@ -598,16 +598,19 @@
   }
 
   function renderAnnouncementEditor() {
-    const ann = configState.announcement || {};
+    if (!configState.announcement) configState.announcement = {};
+    const ann = configState.announcement;
     const enableCb = document.getElementById('announcementEnabled');
     const badgeInput = document.getElementById('announcementBadge');
     const urlInput = document.getElementById('announcementUrl');
     const textInput = document.getElementById('announcementText');
+    const holidaySelect = document.getElementById('announcementHolidayTemplate');
 
     if (enableCb) enableCb.checked = ann.enabled !== false;
     if (badgeInput) badgeInput.value = ann.badge || '';
     if (urlInput) urlInput.value = ann.url || '';
     if (textInput) textInput.value = ann.text || '';
+    if (holidaySelect) holidaySelect.value = ann.holidayTemplate || 'christmas-new-year-2027';
 
     // Events
     if (enableCb) {
@@ -631,6 +634,12 @@
     if (textInput) {
       textInput.oninput = (e) => {
         configState.announcement.text = e.target.value;
+        updateSyncStatus('Unsaved changes');
+      };
+    }
+    if (holidaySelect) {
+      holidaySelect.onchange = (e) => {
+        configState.announcement.holidayTemplate = e.target.value;
         updateSyncStatus('Unsaved changes');
       };
     }

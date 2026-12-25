@@ -273,9 +273,77 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tree-star,
   .tree-light,
-  .tree-sparkle {
+  .tree-sparkle,
+  .fw-burst,
+  .fw-core,
+  .ug-wave,
+  .val-heart-main,
+  .val-heart-float {
     animation: none;
   }
+}
+
+/* Fireworks SVG */
+.fireworks-svg,
+.uganda-svg,
+.hearts-svg {
+  width: 156px;
+  height: 144px;
+  overflow: visible;
+}
+
+.fw-burst {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: fwPop 2.2s ease-out infinite;
+}
+
+.fw-burst.fw-2 { animation-delay: 0.7s; }
+.fw-burst.fw-3 { animation-delay: 1.3s; }
+
+.fw-core {
+  animation: starPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes fwPop {
+  0% { transform: scale(0.35); opacity: 0; }
+  25% { opacity: 1; }
+  75% { transform: scale(1.08); opacity: 0.85; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* Uganda Liberation Day ribbon SVG */
+.ug-wave {
+  transform-origin: center;
+  animation: ugWave 3s ease-in-out infinite;
+}
+
+@keyframes ugWave {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+/* Valentine's Day hearts SVG */
+.val-heart-main {
+  transform-origin: 80px 84px;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(225, 29, 72, 0.35));
+}
+
+.val-heart-float {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: sparkleFloat 2.6s ease-in-out infinite;
+}
+
+.val-heart-float.hf-2 { animation-delay: 0.8s; }
+.val-heart-float.hf-3 { animation-delay: 1.5s; }
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.1); }
+  32% { transform: scale(0.98); }
+  48% { transform: scale(1.07); }
 }
 
 .card-emoji-row {
