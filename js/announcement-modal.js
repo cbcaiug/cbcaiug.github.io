@@ -15,7 +15,6 @@
 
   var STORAGE_KEY = 'cbc_ecosystem_config';
   var CACHE_TIME_KEY = 'cbc_config_fetch_time';
-  var DISMISS_KEY = 'cbc_announcement_dismissed_sig';
   var CACHE_TTL_MS = 2 * 60 * 1000;
   var APP_LINKS_URL = 'https://firestore.googleapis.com/v1/projects/cbcaiug-auth/databases/(default)/documents/settings/app_links';
   var STYLE_ID = 'cbc-announcement-modal-styles';
@@ -126,24 +125,6 @@
     return '';
   }
 
-  function getSignature(ann) {
-    return [ann.badge || '', ann.text || '', ann.url || ''].join('|');
-  }
-
-  function isDismissed(ann) {
-    try {
-      return sessionStorage.getItem(DISMISS_KEY) === getSignature(ann);
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function markDismissed(ann) {
-    try {
-      sessionStorage.setItem(DISMISS_KEY, getSignature(ann));
-    } catch (_) {}
-  }
-
   function readLocalAnnouncement() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -169,9 +150,8 @@
     return null;
   }
 
-  function closeModal(ann) {
+  function closeModal() {
     var backdrop = document.getElementById(BACKDROP_ID);
-    if (ann) markDismissed(ann);
     if (!backdrop) return;
     backdrop.classList.remove('is-open');
     setTimeout(function () {
@@ -179,12 +159,8 @@
     }, 180);
   }
 
-  function show(announcement, options) {
-    var force = options && options.force === true;
+  function show(announcement) {
     if (!announcement || !announcement.enabled || !String(announcement.text || '').trim()) {
-      return false;
-    }
-    if (!force && isDismissed(announcement)) {
       return false;
     }
     if (document.getElementById(BACKDROP_ID)) {
@@ -223,7 +199,7 @@
     var dismissBtn = document.createElement('button');
     dismissBtn.type = 'button';
     dismissBtn.className = 'cbc-ann-btn cbc-ann-btn-secondary';
-    dismissBtn.textContent = 'Close';
+    dismissBtn.textContent = String(announcement.closeText || '').trim() || 'Close';
     actions.appendChild(dismissBtn);
 
     var safeUrl = sanitizeUrl(announcement.url);
@@ -231,10 +207,7 @@
       var cta = document.createElement('a');
       cta.className = 'cbc-ann-btn cbc-ann-btn-primary';
       cta.href = safeUrl;
-      cta.textContent = 'Open \u2192';
-      cta.addEventListener('click', function () {
-        markDismissed(announcement);
-      });
+      cta.textContent = String(announcement.ctaText || '').trim() || 'Open \u2192';
       actions.appendChild(cta);
     }
 
@@ -247,7 +220,7 @@
 
     function handleClose() {
       document.removeEventListener('keydown', onKeyDown);
-      closeModal(announcement);
+      closeModal();
     }
 
     function onKeyDown(e) {

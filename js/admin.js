@@ -603,12 +603,16 @@
     const enableCb = document.getElementById('announcementEnabled');
     const badgeInput = document.getElementById('announcementBadge');
     const urlInput = document.getElementById('announcementUrl');
+    const ctaTextInput = document.getElementById('announcementCtaText');
+    const closeTextInput = document.getElementById('announcementCloseText');
     const textInput = document.getElementById('announcementText');
     const holidaySelect = document.getElementById('announcementHolidayTemplate');
 
     if (enableCb) enableCb.checked = ann.enabled !== false;
     if (badgeInput) badgeInput.value = ann.badge || '';
     if (urlInput) urlInput.value = ann.url || '';
+    if (ctaTextInput) ctaTextInput.value = ann.ctaText || '';
+    if (closeTextInput) closeTextInput.value = ann.closeText || '';
     if (textInput) textInput.value = ann.text || '';
     if (holidaySelect) holidaySelect.value = ann.holidayTemplate || 'christmas-new-year-2027';
 
@@ -628,6 +632,18 @@
     if (urlInput) {
       urlInput.oninput = (e) => {
         configState.announcement.url = e.target.value;
+        updateSyncStatus('Unsaved changes');
+      };
+    }
+    if (ctaTextInput) {
+      ctaTextInput.oninput = (e) => {
+        configState.announcement.ctaText = e.target.value;
+        updateSyncStatus('Unsaved changes');
+      };
+    }
+    if (closeTextInput) {
+      closeTextInput.oninput = (e) => {
+        configState.announcement.closeText = e.target.value;
         updateSyncStatus('Unsaved changes');
       };
     }
