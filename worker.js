@@ -42,7 +42,7 @@ export default {
       ? `🎁 ${fromName} sent you a special message!`
       : '🎁 Someone sent you a special message!';
     const ogDescription = "Tap to open your card and see what's inside.";
-    const ogImage = `${url.origin}/2027/og-2027.jpg?v=2`;
+    const ogImage = `${url.origin}/2027/og-2027.jpg?v=3`;
     const canonicalUrl = url.toString();
 
     const rewriter = new HTMLRewriter()
@@ -77,6 +77,11 @@ export default {
         }
       })
       .on('meta[property="og:image"]', {
+        element(el) {
+          el.setAttribute('content', ogImage);
+        }
+      })
+      .on('meta[property="og:image:secure_url"]', {
         element(el) {
           el.setAttribute('content', ogImage);
         }

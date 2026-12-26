@@ -275,8 +275,12 @@
     document.title = safeFrom + ' — ' + config.ribbon + ' ' + config.year;
   }
 
+  var SHARE_ORIGIN = window.location.hostname === 'cbcaiug.github.io'
+    ? 'https://cbcaiug-github-io.cbcaitool.workers.dev'
+    : window.location.origin;
+
   function buildShareUrl() {
-    var base = window.location.origin + window.location.pathname;
+    var base = SHARE_ORIGIN + '/2027/';
     var nextParams = new URLSearchParams();
     var sender = cleanText(els.senderInput.value, MAX_NAME_LEN);
     var note = cleanText(els.customNoteInput.value, MAX_NOTE_LEN);
@@ -412,9 +416,10 @@
     var note = cleanText(els.customNoteInput.value, MAX_NOTE_LEN);
 
     renderCard(sender, preset, note);
-    var nextUrl = buildShareUrl();
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', nextUrl);
+      var localPreviewUrl = new URL(buildShareUrl());
+      var sameOriginUrl = window.location.pathname + localPreviewUrl.search;
+      window.history.replaceState(null, '', sameOriginUrl);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     triggerBurst();
