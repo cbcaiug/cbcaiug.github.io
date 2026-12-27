@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { parseDestination, parseFirestoreDestination, buildIntentUrl } = require('../js/front-door.js');
+const { parseDestination, parseFirestoreDestination, buildIntentUrl, parseIncomingIntent } = require('../js/front-door.js');
 const { parseAssistantDocument } = require('../js/assistant-catalogue.js');
 
 test('accepts HTTPS application destinations', () => {
@@ -31,6 +31,14 @@ test('builds bounded same-tab intent URLs', () => {
   assert.equal(url.includes('cbc_intent=assistant'), true);
   assert.equal(url.includes('cbc_assistant=Lesson'), true);
   assert.equal(url.includes('cbc_state='), true);
+});
+
+test('accepts a stable Pages Item Writer link and rejects untrusted destinations and malformed intents', () => {
+  const intent = parseIncomingIntent('?cbc_entry=explicit&cbc_state=doc-link-123&cbc_intent=assistant&cbc_assistant=Item+Writer');
+  assert.deepEqual(intent, { entry: 'explicit', intent: 'assistant', assistantName: 'Item Writer' });
+  assert.equal(parseIncomingIntent('?cbc_entry=explicit&cbc_state=x&cbc_intent=assistant&cbc_assistant='), null);
+  assert.deepEqual(parseIncomingIntent('?cbc_entry=explicit&cbc_state=x&cbc_intent=assistant&cbc_assistant=Item+Writer&destination=https://evil.example'), { entry: 'explicit', intent: 'assistant', assistantName: 'Item Writer' });
+  assert.equal(parseIncomingIntent('?cbc_entry=passive&cbc_state=x&cbc_intent=assistant&cbc_assistant=Item+Writer'), null);
 });
 
 test('root and 404 remain Pages without forced app redirects', () => {

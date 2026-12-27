@@ -77,6 +77,41 @@
     return url.toString();
   }
 
+  function parseIncomingIntent(search) {
+    const params = new URLSearchParams(typeof search === 'string' ? search : '');
+    const entry = params.get('cbc_entry');
+    const intentName = params.get('cbc_intent');
+    const state = (params.get('cbc_state') || '').trim();
+    if (entry !== 'explicit' || !state || state.length > 80) return null;
+    if (intentName === 'login' || intentName === 'signup') return { entry, intent: intentName };
+    if (intentName === 'assistant') {
+      const assistantName = (params.get('cbc_assistant') || '').trim();
+      return assistantName && assistantName.length <= 120
+        ? { entry, intent: 'assistant', assistantName }
+        : null;
+    }
+    if (intentName === 'action') {
+      const action = params.get('cbc_action');
+      return ['home', 'billing', 'settings', 'samples', 'tutorials'].includes(action)
+        ? { entry, intent: 'action', action }
+        : null;
+    }
+    return null;
+  }
+
+  async function forwardIncomingIntent() {
+    const intent = parseIncomingIntent(global.location && global.location.search);
+    if (!intent) return false;
+    const destination = await loadDestination();
+    const url = buildIntentUrl(destination, intent);
+    if (!url) {
+      showUnavailable();
+      return false;
+    }
+    global.location.replace(url);
+    return true;
+  }
+
   function navigateToDestination(destination, intent) {
     const url = buildIntentUrl(destination, intent);
     if (!url) {
@@ -109,6 +144,11 @@
   }
 
   function init() {
+    // Document links can use the stable Pages address and still request a
+    // specific app action. Forward only the allowlisted intent to the current
+    // Admin-configured destination; never accept a destination from the URL.
+    void forwardIncomingIntent();
+
     document.addEventListener('click', async (event) => {
       const signIn = event.target.closest('[data-cbc-signin]');
       if (signIn) {
@@ -130,6 +170,8 @@
       loadDestination,
       parseDestination,
       buildIntentUrl,
+      parseIncomingIntent,
+      forwardIncomingIntent,
       navigateToDestination,
       launchAssistant,
       launchSignIn,
@@ -143,6 +185,6 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { parseDestination, parseFirestoreDestination, buildIntentUrl };
+    module.exports = { parseDestination, parseFirestoreDestination, buildIntentUrl, parseIncomingIntent };
   }
 })(typeof window !== 'undefined' ? window : globalThis);
