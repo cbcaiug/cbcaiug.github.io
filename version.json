@@ -3,10 +3,10 @@
     "buildDate": "2026-12-27",
     "notes": "Automated production build",
     "android": {
-        "versionCode": 8,
-        "versionName": "1.0.7",
-        "apkUrl": "https://github.com/cbcaiug/cbcaiug.github.io/releases/latest/download/cbc-ai-tool.apk",
-        "releaseNotes": "Adds the Android Update Centre with update checks and guided APK installation.\nImproves mobile table overflow handling.",
+        "versionCode": 9,
+        "versionName": "1.0.8",
+        "apkUrl": "https://github.com/cbcaiug/cbcaiug.github.io/releases/download/v1.0.8/cbc-ai-tool-v1.0.8.apk",
+        "releaseNotes": "Improves Android update checks, uses clearer installed and available version labels, coordinates update and referral notices, and adds optional APK installation help.",
         "mandatory": false,
         "minimumSupportedVersionCode": 1,
         "minimumSupportedAfter": null
