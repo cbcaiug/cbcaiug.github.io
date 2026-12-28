@@ -3,10 +3,12 @@
     "buildDate": "2026-12-27",
     "notes": "Automated production build",
     "android": {
-        "versionCode": 6,
-        "versionName": "1.0.5",
+        "versionCode": 8,
+        "versionName": "1.0.7",
         "apkUrl": "https://github.com/cbcaiug/cbcaiug.github.io/releases/latest/download/cbc-ai-tool.apk",
-        "releaseNotes": "Includes local KaTeX styles and fonts for offline math styling, plus prompt document link improvements.",
-        "mandatory": false
+        "releaseNotes": "Adds the Android Update Centre with update checks and guided APK installation.\nImproves mobile table overflow handling.",
+        "mandatory": false,
+        "minimumSupportedVersionCode": 1,
+        "minimumSupportedAfter": null
     }
 }
